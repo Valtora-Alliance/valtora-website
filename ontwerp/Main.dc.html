@@ -42,12 +42,11 @@ a{color:#0B2545}a:hover{color:#123A67}
 <section id="top" style="background: #0B2545; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 520px; min-width: 0">
-<p style="margin: 0 0 20px; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: #E4C25C; font-weight: 600">{{ t.heroEyebrow }}</p>
 <h1 style="margin: 0 0 24px; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 60px; line-height: 1.08">{{ t.heroTitle }}</h1>
 <p style="margin: 0 0 36px; font-size: 20px; color: #D3DDE8; max-width: 560px">{{ t.heroText }}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <a href="#contact" style="text-decoration: none; background: #C9A227; color: #0B2545; padding: 16px 26px; border-radius: 4px; font-weight: 600">{{ t.heroCta1 }}</a>
-<a href="#traject" style="text-decoration: none; color: #FFFFFF; padding: 16px 26px; border-radius: 4px; border: 1px solid #5B7290; font-weight: 600">{{ t.heroCta2 }}</a>
+<a href="#zelftest" style="text-decoration: none; color: #FFFFFF; padding: 16px 26px; border-radius: 4px; border: 1px solid #5B7290; font-weight: 600">{{ t.heroCta2 }}</a>
 </div>
 </div>
 <img src="/_blob/c5487935c9b179be327a7d9d63a6f5e6" alt="{{ t.heroImgAlt }}" style="flex: 1 1 380px; min-width: 0; width: 100%; height: 480px; border-radius: 6px; object-fit: cover; object-position: 55% 35%">
@@ -58,10 +57,20 @@ a{color:#0B2545}a:hover{color:#123A67}
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
 <p style="margin: 0 0 12px; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: #9A7A14; font-weight: 600">{{ t.spEyebrow }}</p>
 <h2 id="spreiden-titel" style="margin: 0 0 16px; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 42px; line-height: 1.15; max-width: 760px">{{ t.spTitle }}</h2>
-<p style="margin: 0 0 48px; color: #4A5C70">{{ t.spIntro }}</p>
+<p style="margin: 0 0 32px; color: #4A5C70; max-width: 820px">{{ t.spIntro }}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin: 0 0 80px">
+<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{ t.sp1Items }}" as="i" hint-placeholder-count="5"><span style="flex: 1 1 100px; background: #FFFFFF; border: 1px solid #D3DDE8; border-radius: 6px; padding: 18px 12px; text-align: center; font-weight: 600">{{ i }}</span></sc-for>
+</div>
+<span aria-hidden="true" style="font-size: 32px; line-height: 1; color: #9A7A14">&rarr;</span>
+<p style="flex: 1 1 240px; margin: 0; background: #0B2545; color: #FFFFFF; border-radius: 6px; padding: 20px 24px; font-family: 'EB Garamond', Georgia, serif; font-size: 24px; line-height: 1.25">{{ t.sp1Flag }}</p>
+</div>
+<h3 style="margin: 0 0 12px; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 34px; line-height: 1.15; max-width: 760px">{{ t.sp2Title }}</h3>
+<p style="margin: 0 0 12px; color: #4A5C70; max-width: 820px">{{ t.sp2Intro }}</p>
+<p style="margin: 0 0 40px; color: #4A5C70; max-width: 820px">{{ t.sp2Uncertain }}</p>
 <sc-if value="{{ spNone }}" hint-placeholder-val="true">
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
-<sc-for list="{{ spTiles }}" as="c" hint-placeholder-count="7">
+<sc-for list="{{ spTiles }}" as="c" hint-placeholder-count="4">
 <button type="button" onClick="{{ c.toggle }}" aria-expanded="{{ c.attr }}" aria-controls="spreiden-detail" style="flex: 1 1 250px; min-width: 0; background: {{ c.bg }}; color: {{ c.fg }}; border: 1px solid {{ c.line }}; border-top: 3px solid #C9A227; border-radius: 6px; padding: 24px; box-sizing: border-box; text-align: left; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: {{ c.tagc }}">{{ c.tag }}</span>
 <span style="font-size: 19px; font-weight: 600; line-height: 1.3">{{ c.title }}</span>
@@ -75,7 +84,7 @@ a{color:#0B2545}a:hover{color:#123A67}
 <sc-if value="{{ spAny }}" hint-placeholder-val="false">
 <div id="spreiden-detail" style="scroll-margin-top: 96px">
 <div role="group" aria-label="{{ t.spEyebrow }}" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px">
-<sc-for list="{{ spTiles }}" as="c" hint-placeholder-count="7">
+<sc-for list="{{ spTiles }}" as="c" hint-placeholder-count="4">
 <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.attr }}" style="font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; min-height: 40px; border-radius: 999px; cursor: pointer; border: 1px solid {{ c.chipLine }}; background: {{ c.chipBg }}; color: {{ c.chipFg }}">{{ c.chip }}</button>
 </sc-for>
 </div>
@@ -88,38 +97,72 @@ a{color:#0B2545}a:hover{color:#123A67}
 <p style="margin: 0; color: #4A5C70">{{ spCur.statLabel }}</p>
 </div>
 <div style="flex: 2 1 420px; min-width: 0">
-<sc-if value="{{ spDetailOpen }}" hint-placeholder-val="true">
 <ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.55">
 <sc-for list="{{ spCur.items }}" as="i" hint-placeholder-count="3"><li>{{ i }}</li></sc-for>
 </ul>
 <sc-if value="{{ spCur.src.length }}"><p style="margin: 24px 0 0; font-size: 13px; color: #5B7290">{{ spSrcLabel }} <sc-for list="{{ spCur.src }}" as="s" hint-placeholder-count="2"><a href="{{ s.url }}" style="color: #5B7290; margin-right: 12px; white-space: nowrap">{{ s.label }}</a></sc-for></p></sc-if>
-</sc-if>
-<sc-if value="{{ psOpen }}" hint-placeholder-val="false">
-<p style="margin: 0 0 20px; color: #4A5C70">{{ t.psIntro }}</p>
-</sc-if>
 </div>
 </div>
-<sc-if value="{{ psOpen }}" hint-placeholder-val="false">
-<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 32px">
-<sc-for list="{{ t.psCards }}" as="c" hint-placeholder-count="3">
-<article style="flex: 1 1 260px; min-width: 0; background: {{ c.cardBg }}; color: {{ c.fg }}; border: 1px solid {{ c.line }}; border-radius: 6px; padding: 24px; box-sizing: border-box">
-<p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: {{ c.tagc }}">{{ c.country }}</p>
-<p style="margin: 0 0 4px; font-family: 'EB Garamond', Georgia, serif; font-size: 38px; line-height: 1">{{ c.cost }}</p>
-<p style="margin: 0 0 16px; font-size: 15px; color: {{ c.sub }}; padding-bottom: 16px; border-bottom: 1px solid {{ c.line }}">{{ c.costLabel }}</p>
-<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.5">
-<sc-for list="{{ c.items }}" as="i" hint-placeholder-count="3"><li>{{ i }}</li></sc-for>
-</ul>
-</article>
-</sc-for>
-</div>
-<p style="margin: 16px 0 0; font-size: 14px; color: #4A5C70">{{ t.psNote }}</p>
-</sc-if>
 <button type="button" onClick="{{ spClose }}" style="margin-top: 32px; font: inherit; font-weight: 600; font-size: 16px; background: #0B2545; color: #FFFFFF; border: 0; border-radius: 4px; padding: 12px 22px; min-height: 44px; cursor: pointer">{{ t.spLess }}</button>
 </div>
 </div>
 </sc-if>
-<p style="margin: 32px 0 0; font-size: 15px; color: #4A5C70">{{ t.spNote }}</p>
+<p style="margin: 48px 0 0; font-family: 'EB Garamond', Georgia, serif; font-size: 32px; line-height: 1.2">{{ t.sp2Close }}</p>
+<p style="margin: 24px 0 0; font-size: 15px; color: #4A5C70">{{ t.spNote }}</p>
 </div>
+</section>
+
+<section id="zelftest" aria-labelledby="zelftest-titel" style="background: #FFFFFF; border-bottom: 1px solid #E3E1DA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
+<p style="margin: 0 0 12px; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: #9A7A14; font-weight: 600">{{ t.qzEyebrow }}</p>
+<h2 id="zelftest-titel" style="margin: 0 0 16px; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 42px; line-height: 1.15; max-width: 760px">{{ t.qzTitle }}</h2>
+<p style="margin: 0 0 40px; color: #4A5C70; max-width: 760px">{{ t.qzIntro }}</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<sc-for list="{{ quiz }}" as="q" hint-placeholder-count="8">
+<li style="border: 1px solid #E3E1DA; border-radius: 6px; padding: 20px 24px; background: #F7F6F2">
+<p id="{{ q.id }}" style="margin: 0 0 12px; font-weight: 600; font-size: 18px; line-height: 1.35">{{ q.n }}. {{ q.q }}</p>
+<div role="group" aria-labelledby="{{ q.id }}" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.attr }}" style="font: inherit; font-size: 15.5px; line-height: 1.4; text-align: left; padding: 10px 14px; min-height: 44px; border-radius: 4px; cursor: pointer; border: 1px solid {{ o.line }}; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.label }}</button>
+</sc-for>
+</div>
+</li>
+</sc-for>
+</ol>
+<p aria-live="polite" style="margin: 24px 0 0; color: #4A5C70; font-size: 15px">{{ qzAnswered }} {{ t.qzCount }}</p>
+<sc-if value="{{ qzDone }}" hint-placeholder-val="false">
+<div id="zelftest-uitslag" style="margin-top: 20px; background: #0B2545; color: #FFFFFF; border-radius: 6px; padding: 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: center">
+<div style="flex: 0 0 auto">
+<p style="margin: 0 0 6px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #E4C25C">{{ t.qzScoreLabel }}</p>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 64px; line-height: 1">{{ qzScore }}<span style="font-size: 28px; color: #D3DDE8"> / {{ qzMax }}</span></p>
+</div>
+<div style="flex: 1 1 360px; min-width: 0">
+<h3 style="margin: 0 0 8px; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.2">{{ qzResult.title }}</h3>
+<p style="margin: 0 0 24px; color: #D3DDE8">{{ qzResult.text }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#contact" style="text-decoration: none; background: #C9A227; color: #0B2545; padding: 14px 22px; border-radius: 4px; font-weight: 600">{{ t.qzCta }}</a>
+<button type="button" onClick="{{ qzReset }}" style="font: inherit; font-weight: 600; background: transparent; color: #FFFFFF; border: 1px solid #5B7290; border-radius: 4px; padding: 14px 22px; min-height: 48px; cursor: pointer">{{ t.qzReset }}</button>
+</div>
+</div>
+</div>
+</sc-if>
+<p style="margin: 24px 0 0; font-size: 14px; color: #4A5C70">{{ t.qzNote }}</p>
+</div>
+</section>
+
+<section id="bestemmingen" aria-labelledby="bestemmingen-titel" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 0">
+<p style="margin: 0 0 12px; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: #9A7A14; font-weight: 600">{{ t.cmpEyebrow }}</p>
+<h2 id="bestemmingen-titel" style="margin: 0 0 16px; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 42px; line-height: 1.15; max-width: 760px">{{ t.cmpTitle }}</h2>
+<p style="margin: 0 0 40px; color: #4A5C70; max-width: 820px">{{ t.cmpIntro }}</p>
+<div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 6px">
+<table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 16px; line-height: 1.45">
+<thead><tr><sc-for list="{{ t.cmpCols }}" as="c" hint-placeholder-count="4"><th scope="col" style="text-align: left; padding: 16px 20px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5B7290; font-weight: 600">{{ c }}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="4"><tr style="background: {{ r.bg }}; color: {{ r.fg }}"><th scope="row" style="text-align: left; padding: 18px 20px; font-size: 18px; font-weight: 600; border-top: 1px solid {{ r.line }}; white-space: nowrap">{{ r.name }}</th><td style="padding: 18px 20px; border-top: 1px solid {{ r.line }}">{{ r.res }}</td><td style="padding: 18px 20px; border-top: 1px solid {{ r.line }}">{{ r.min }}</td><td style="padding: 18px 20px; border-top: 1px solid {{ r.line }}">{{ r.tax }}</td></tr></sc-for></tbody>
+</table>
+</div>
+<p style="margin: 28px 0 0; font-size: 19px; max-width: 860px">{{ t.cmpClose }}</p>
+<p style="margin: 16px 0 0; font-size: 14px; color: #4A5C70">{{ t.cmpNote }}</p>
+<p style="margin: 8px 0 0; font-size: 13px; color: #5B7290">{{ t.srcLabel }} <a href="https://gulfnews.com/living-in-uae/visa-immigration/dubai-residency-by-investment-guide-1.500523250">Gulf News, Dubai Golden Visa</a> · <a href="https://u.ae/information-and-services/finance-and-investment/taxation/corporate-tax">UAE, corporate tax</a> · <a href="https://www.imidaily.com/program-updates/panama-raises-investor-visa-property-minimum-to-us500000-with-a-us300000-carve-out/">IMI Daily, Panama (09/2026)</a> · <a href="https://taxsummaries.pwc.com/Panama/Corporate/Taxes-on-corporate-income">PwC Tax Summaries, Panama</a> · <a href="https://goldenharbors.com/articles/uruguay-tax-residence">Golden Harbors, Uruguay (Ley 20.446)</a> · <a href="https://taxsummaries.pwc.com/Uruguay/Corporate/Taxes-on-corporate-income">PwC Tax Summaries, Uruguay</a></p>
 </section>
 
 <section aria-labelledby="waarom-titel" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
@@ -147,11 +190,16 @@ a{color:#0B2545}a:hover{color:#123A67}
 <span style="color: #4A5C70">{{ t.ipCardText }}</span>
 <span style="margin-top: auto; font-size: 15px; font-weight: 600; color: #0B2545; text-decoration: underline; text-underline-offset: 3px">{{ homeLabel }}</span>
 </button>
+<button type="button" onClick="{{ toggleStaff }}" aria-expanded="{{ staffOpenAttr }}" aria-controls="personeel" style="flex: 1 1 240px; background: {{ staffCardBg }}; border: 0; border-top: 3px solid #C9A227; padding: 28px; box-sizing: border-box; text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 19px; font-weight: 600">{{ t.psTitle }}</span>
+<span style="color: #4A5C70">{{ staffCardText }}</span>
+<span style="margin-top: auto; font-size: 15px; font-weight: 600; color: #0B2545; text-decoration: underline; text-underline-offset: 3px">{{ staffLabel }}</span>
+</button>
 </div>
 </sc-if>
 <sc-if value="{{ whyAny }}" hint-placeholder-val="false">
 <div id="waarom-keuze" role="group" aria-label="{{ t.whyEyebrow }}" style="display: flex; flex-wrap: wrap; gap: 8px; scroll-margin-top: 96px">
-<sc-for list="{{ whyChips }}" as="c" hint-placeholder-count="4">
+<sc-for list="{{ whyChips }}" as="c" hint-placeholder-count="5">
 <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.attr }}" style="font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; min-height: 40px; border-radius: 999px; cursor: pointer; border: 1px solid {{ c.line }}; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button>
 </sc-for>
 </div>
@@ -382,6 +430,25 @@ a{color:#0B2545}a:hover{color:#123A67}
 <p style="margin: 16px 0 0; font-size: 13px; color: #5B7290">{{ t.srcLabel }} <a href="https://www.lanacion.com.py/negocios/2026/08/09/con-el-investor-pass-paraguay-busca-atraer-capital-extranjero-con-inversiones-desde-usd-70000/">La Nación, 09/08/2026 ({{ t.micRes }})</a> · <a href="https://www.abc.com.py/economia/2026/05/21/investor-pass-residencia-permanente-en-paraguay-para-inversores-extranjeros/">ABC Color, 21/05/2026</a> · <a href="https://migraciones.gov.py/paraguay-investor-pass-nueva-herramienta-para-facilitar-la-inversion-extranjera-en-el-pais/">Dirección General de Migraciones</a> · <a href="https://www.ultimahora.com/paraguay-ofrece-5-ventajas-impositivas-a-inversionistas">Última Hora (MEF/DNIT), 24/04/2026</a> · <a href="https://taxsummaries.pwc.com/paraguay/individual/taxes-on-personal-income">PwC Tax Summaries</a> · <a href="https://www.globalpropertyguide.com/Latin-America/Paraguay/Inheritance">Global Property Guide</a></p>
 </div>
 </sc-if>
+<sc-if value="{{ staffOpen }}" hint-placeholder-val="{{ false }}">
+<div id="personeel" style="margin-top: 24px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 6px; padding: 32px; box-sizing: border-box">
+<h3 style="margin: 0 0 12px; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 28px">{{ t.psTitle }}</h3>
+<p style="margin: 0 0 24px; color: #4A5C70">{{ t.psIntro }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<sc-for list="{{ t.psCards }}" as="c" hint-placeholder-count="3">
+<article style="flex: 1 1 260px; min-width: 0; background: {{ c.cardBg }}; color: {{ c.fg }}; border: 1px solid {{ c.line }}; border-radius: 6px; padding: 24px; box-sizing: border-box">
+<p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: {{ c.tagc }}">{{ c.country }}</p>
+<p style="margin: 0 0 4px; font-family: 'EB Garamond', Georgia, serif; font-size: 38px; line-height: 1">{{ c.cost }}</p>
+<p style="margin: 0 0 16px; font-size: 15px; color: {{ c.sub }}; padding-bottom: 16px; border-bottom: 1px solid {{ c.line }}">{{ c.costLabel }}</p>
+<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.5">
+<sc-for list="{{ c.items }}" as="i" hint-placeholder-count="3"><li>{{ i }}</li></sc-for>
+</ul>
+</article>
+</sc-for>
+</div>
+<p style="margin: 16px 0 0; font-size: 14px; color: #4A5C70">{{ t.psNote }}</p>
+</div>
+</sc-if>
 <sc-if value="{{ whyAny }}" hint-placeholder-val="false">
 <button type="button" onClick="{{ whyClose }}" style="margin-top: 24px; font: inherit; font-weight: 600; font-size: 16px; background: #0B2545; color: #FFFFFF; border: 0; border-radius: 4px; padding: 12px 22px; min-height: 44px; cursor: pointer">{{ t.spLess }}</button>
 </sc-if>
@@ -484,6 +551,7 @@ a{color:#0B2545}a:hover{color:#123A67}
 <label for="email" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ t.fEmail }}<input id="email" name="email" type="email" style="font: inherit; font-weight: 400; padding: 12px; border: 1px solid #B8C4D2; border-radius: 4px"></label>
 <label for="land" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ t.fCountry }}<select id="land" name="land" style="font: inherit; font-weight: 400; padding: 12px; border: 1px solid #B8C4D2; border-radius: 4px; background: #FFFFFF"><sc-for list="{{ t.countries }}" as="o" hint-placeholder-count="4"><option>{{ o }}</option></sc-for></select></label>
 <label for="vraag" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ t.fQuestion }}<textarea id="vraag" name="vraag" rows="4" style="font: inherit; font-weight: 400; padding: 12px; border: 1px solid #B8C4D2; border-radius: 4px"></textarea></label>
+<input type="hidden" name="zelftest" value="{{ quizSummary }}">
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A5C70">{{ t.fPrivacyPre }} <a href="{{ t.privacyUrl }}" style="color: #0B2545">{{ t.fPrivacyLink }}</a>.</p>
 <button type="button" style="font: inherit; font-weight: 600; background: #C9A227; color: #0B2545; border: 0; border-radius: 4px; padding: 16px; min-height: 48px; cursor: pointer">{{ t.fSend }}</button>
 </form>
@@ -503,7 +571,7 @@ a{color:#0B2545}a:hover{color:#123A67}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { panel: null, spPanel: null, lang: 'nl' };
+    this.state = { panel: null, spPanel: null, qz: {}, lang: 'nl' };
   }
   texts() {
     return {
@@ -511,8 +579,8 @@ class Component extends DCLogic {
         navLabel: 'Hoofdmenu', navSpread: "Waarom spreiden", navApproach: 'Aanpak', navJourney: 'Traject', navPackages: 'Pakketten', navAbout: 'Over ons', navCta: 'Plan een kennismaking', langLabel: 'Taal',
         heroEyebrow: 'Begeleidingstraject Paraguay',
         heroTitle: 'Uw volgende stap ligt buiten Europa.',
-        heroText: 'Wij begeleiden Nederlandse en Belgische ondernemers bij de zakelijke verkenning, vestiging en investeringen in Paraguay. Met een lokaal netwerk en één aanspreekpunt in uw eigen taal.',
-        heroCta1: 'Plan een gratis kennismaking', heroCta2: 'Bekijk het traject',
+        heroText: "Alles in één land is ook een risico. Wij helpen ondernemers bewust te spreiden, ook buiten Europa, op basis van hun volledige financiële situatie.",
+        heroCta1: 'Plan een gratis kennismaking', heroCta2: "Hoe gespreid bent u?",
         heroImgAlt: 'Verlichte woontoren en rooftop-zwembad in Asunción bij avond',
         whyEyebrow: 'Waarom Paraguay', whyTitle: 'Een groeiende economie in het hart van Zuid-Amerika.',
         why1Title: 'Groeieconomie', why1Text: 'Een stabiele munt, een stabiel en eenvoudig fiscaal kader, een jonge bevolking en een economie die blijft groeien.',
@@ -533,7 +601,7 @@ class Component extends DCLogic {
           { v: '60%', label: 'van de maquila-export ging in 2024 naar Brazilië' },
           { v: '71%', label: 'van de 292 maquilabedrijven werd opgericht door Braziliaanse ondernemingen' }
         ],
-        merNote: 'De vrije handel binnen Mercosur geldt onder voorwaarden, zoals oorsprongsregels. Welke voordelen voor uw product gelden, bekijken we samen in de sectorscan.',
+        merNote: "De vrije handel binnen Mercosur geldt onder voorwaarden, zoals oorsprongsregels. Welke voordelen voor uw product gelden, bekijken we samen met onze lokale partners.",
         merSrcEc: 'Europese Commissie, EU–Mercosur',
         reShow: 'Bekijk prijzen en huur', reHide: 'Verberg de cijfers',
         reTitle: 'Vastgoed in Asunción',
@@ -586,8 +654,8 @@ class Component extends DCLogic {
         srcLabel: 'Bronnen:', src1: 'Wereldbank, bbp-groei', src2: 'Wereldbank via georank, mediane leeftijd', src3: 'Ratio, BCP-wisselkoers', src4: 'Forbes Paraguay (MEF), export', srcDate: 'Cijfers zoals bekend in oktober 2026.',
         spEyebrow: "Waarom spreiden buiten Europa",
         spTitle: "Alles op één plek is ook een risico.",
-        spIntro: "Wie zijn vermogen, inkomen en woning in één land heeft, hangt af van één overheid, één munt en één economie. In België, Nederland en Europa veranderen de regels snel. Dit zijn de feiten, met bron.",
-        spCards: [{"tag": "België", "title": "De rekening voor vermogen stijgt", "stat": "10%", "statLabel": "meerwaardebelasting op aandelen, fondsen en crypto sinds 1 januari 2026", "items": ["De effectentaks verdubbelt van 0,15% naar 0,30% op effectenrekeningen boven € 1 miljoen.", "De roerende voorheffing op dividenden stijgt in sommige regimes. Vervroegd uitkeren van de liquidatiereserve wordt belast aan 30%.", "Het begrotingstekort loopt volgens de Europese Commissie op van 5,3% in 2025 naar 5,9% in 2027, na Frankrijk het hoogste van de eurozone."], "src": [{"label": "Securex", "url": "https://www.securex.be/nl/lex4you/werkgever/nieuws/nieuwe-meerwaardebelasting-vanaf-1-januari-2026"}, {"label": "De Belegger", "url": "https://www.debelegger.nl/post/steeds-hogere-belastingen-treffen-belgische-beleggers-en-ondernemers"}, {"label": "Belga / Europese Commissie", "url": "https://www.belganewsagency.eu/european-commission-estimates-belgian-budget-deficit-could-rise-to-59-per-cent-by-2027"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Nederland", "title": "Belasting op winst die u nog niet hebt", "stat": "36%", "statLabel": "voorgesteld tarief in box 3 op het werkelijke rendement, vanaf 2028", "items": ["Ook koerswinst op aandelen, obligaties en crypto die u nog niet verkocht hebt, wordt jaarlijks belast.", "De Tweede Kamer keurde het voorstel goed in februari 2026. De Eerste Kamer stelde haar stemming in juni 2026 uit en heeft nog niet beslist.", "Vastgoed en start-ups worden pas bij verkoop belast."], "src": [{"label": "SRA", "url": "https://www.sra.nl/dossiers/dossier-hoge-raad-box-3/box-3-vanaf-2027/box-3-een-overzichtsartikel-met-de-belangrijkste-verwijzingen-box-3-vanaf-2027"}, {"label": "Raisin", "url": "https://www.raisin.com/nl-nl/nieuws/tweede-kamer-akkoord-met-vermogensaanwasbelasting-box-3-2028/"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europa", "title": "Meer controle op uw geld", "stat": "€ 10.000", "statLabel": "maximale contante betaling in de hele EU vanaf 2027 (in België al € 3.000)", "items": ["Sinds 2026 geven cryptoplatformen uw gegevens automatisch door aan de belastingdienst.", "De Europese Commissie wil de € 10.000 miljard spaargeld van Europeanen sturen naar Europese prioriteiten, waaronder defensie.", "De wettelijke depositogarantie is beperkt tot € 100.000 per persoon per bank."], "src": [{"label": "Baker McKenzie, EU-antiwitwasregels", "url": "https://insightplus.bakermckenzie.com/bm/financial-institutions_1/european-union-new-eu-ruleshave-been-adoptedto-combat-money-laundering-and-terrorist-financing"}, {"label": "VRT NWS", "url": "https://www.vrt.be/vrtnws/nl/2025/04/04/check-europees-spaargeld-investeren-in-defensie/"}, {"label": "Cuatrecasas", "url": "https://www.cuatrecasas.com/en/global/tax/art/european-commission-savings-investment-accounts"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europa", "title": "Ondernemen wordt duurder", "stat": "2 à 3×", "statLabel": "hogere elektriciteitsprijs voor Europese bedrijven dan in de VS, volgens het Draghi-rapport voor de Europese Commissie", "items": ["Aardgas kost Europese bedrijven 4 à 5 keer meer dan in de VS.", "Sinds 2026 betalen importeurs een CO2-heffing (CBAM) op onder meer staal, aluminium, cement en kunstmest, met heel wat extra administratie.", "Vanaf 2028 komt er een CO2-prijs op brandstof en verwarming (ETS2). Test-Aankoop schat de meerkost op € 250 à € 400 per gezin per jaar."], "src": [{"label": "Europese Commissie, Draghi-rapport", "url": "https://belgium.representation.ec.europa.eu/actualites/mario-draghi-presente-son-rapport-sur-lavenir-de-la-competitivite-de-lue-2024-09-09_nl"}, {"label": "Jones Day, CBAM", "url": "https://www.jonesday.com/en/insights/2026/03/the-cbam-definitive-phase-between-regulatory-ambition-and-political-hesitation"}, {"label": "Test-Aankoop, ETS2", "url": "https://www.test-aankoop.be/woning-energie/gas-elektriciteit-mazout-pellets/dossier/koolstofheffing-ets2"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Concentratierisico", "title": "Eén land, één munt, één overheid", "stat": "3", "statLabel": "risico’s die u niet zelf in de hand hebt: belastingen, munt en regelgeving", "items": ["Belastingen en regels kunnen op korte tijd wijzigen, dat bewezen de voorbije jaren.", "Staan vermogen, inkomen en woning in hetzelfde land, dan treft één beslissing alles tegelijk.", "Spreiden over landen en munten maakt u minder afhankelijk van één beleid."], "src": [], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Paraguay", "title": "Een tegenpool in volle groei", "stat": "10%", "statLabel": "vennootschapsbelasting, in een eenvoudig stelsel zonder erfbelasting", "items": ["Bijna alle stroom komt uit waterkracht van Itaipú en Yacyretá: hernieuwbaar en goedkoop.", "Geen CO2-heffing, een jonge bevolking en een sterke munt.", "Vanuit Paraguay bereikt u de Mercosur-markt van bijna 300 miljoen mensen."], "src": [{"label": "PwC Tax Summaries", "url": "https://taxsummaries.pwc.com/paraguay"}, {"label": "Wikipedia, Energy in Paraguay", "url": "https://en.wikipedia.org/wiki/Energy_in_Paraguay"}, {"label": "Raad van de EU, EU-Mercosur", "url": "https://www.consilium.europa.eu/en/infographics/eu-mercosur-trade/"}], "cardBg": "#0B2545", "fg": "#FFFFFF", "sub": "#D3DDE8", "tagc": "#E4C25C", "line": "#2A4A72"}],
+        spIntro: "De meeste ondernemers hebben hun woning, inkomen, vennootschap, spaargeld en pensioen in één land. Dat is één land, één munt en één overheid die over alles beslist. Verandert daar iets, dan raakt het alles tegelijk.",
+        spCards: [{"tag": "België", "title": "De rekening voor vermogen stijgt", "stat": "10%", "statLabel": "meerwaardebelasting op aandelen, fondsen en crypto sinds 1 januari 2026", "items": ["De effectentaks verdubbelt van 0,15% naar 0,30% op effectenrekeningen boven € 1 miljoen.", "De roerende voorheffing op dividenden stijgt in sommige regimes. Vervroegd uitkeren van de liquidatiereserve wordt belast aan 30%.", "Het begrotingstekort loopt volgens de Europese Commissie op van 5,3% in 2025 naar 5,9% in 2027, na Frankrijk het hoogste van de eurozone."], "src": [{"label": "Securex", "url": "https://www.securex.be/nl/lex4you/werkgever/nieuws/nieuwe-meerwaardebelasting-vanaf-1-januari-2026"}, {"label": "De Belegger", "url": "https://www.debelegger.nl/post/steeds-hogere-belastingen-treffen-belgische-beleggers-en-ondernemers"}, {"label": "Belga / Europese Commissie", "url": "https://www.belganewsagency.eu/european-commission-estimates-belgian-budget-deficit-could-rise-to-59-per-cent-by-2027"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Nederland", "title": "Belasting op winst die u nog niet hebt", "stat": "36%", "statLabel": "voorgesteld tarief in box 3 op het werkelijke rendement, vanaf 2028", "items": ["Ook koerswinst op aandelen, obligaties en crypto die u nog niet verkocht hebt, wordt jaarlijks belast.", "De Tweede Kamer keurde het voorstel goed in februari 2026. De Eerste Kamer stelde haar stemming in juni 2026 uit en heeft nog niet beslist.", "Vastgoed en start-ups worden pas bij verkoop belast."], "src": [{"label": "SRA", "url": "https://www.sra.nl/dossiers/dossier-hoge-raad-box-3/box-3-vanaf-2027/box-3-een-overzichtsartikel-met-de-belangrijkste-verwijzingen-box-3-vanaf-2027"}, {"label": "Raisin", "url": "https://www.raisin.com/nl-nl/nieuws/tweede-kamer-akkoord-met-vermogensaanwasbelasting-box-3-2028/"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europa", "title": "Meer controle op uw geld", "stat": "€ 10.000", "statLabel": "maximale contante betaling in de hele EU vanaf 2027 (in België al € 3.000)", "items": ["Sinds 2026 geven cryptoplatformen uw gegevens automatisch door aan de belastingdienst.", "De Europese Commissie wil de € 10.000 miljard spaargeld van Europeanen sturen naar Europese prioriteiten, waaronder defensie.", "De wettelijke depositogarantie is beperkt tot € 100.000 per persoon per bank."], "src": [{"label": "Baker McKenzie, EU-antiwitwasregels", "url": "https://insightplus.bakermckenzie.com/bm/financial-institutions_1/european-union-new-eu-ruleshave-been-adoptedto-combat-money-laundering-and-terrorist-financing"}, {"label": "VRT NWS", "url": "https://www.vrt.be/vrtnws/nl/2025/04/04/check-europees-spaargeld-investeren-in-defensie/"}, {"label": "Cuatrecasas", "url": "https://www.cuatrecasas.com/en/global/tax/art/european-commission-savings-investment-accounts"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europa", "title": "Ondernemen wordt duurder", "stat": "2 à 3×", "statLabel": "hogere elektriciteitsprijs voor Europese bedrijven dan in de VS, volgens het Draghi-rapport voor de Europese Commissie", "items": ["Aardgas kost Europese bedrijven 4 à 5 keer meer dan in de VS.", "Sinds 2026 betalen importeurs een CO2-heffing (CBAM) op onder meer staal, aluminium, cement en kunstmest, met heel wat extra administratie.", "Vanaf 2028 komt er een CO2-prijs op brandstof en verwarming (ETS2). Test-Aankoop schat de meerkost op € 250 à € 400 per gezin per jaar."], "src": [{"label": "Europese Commissie, Draghi-rapport", "url": "https://belgium.representation.ec.europa.eu/actualites/mario-draghi-presente-son-rapport-sur-lavenir-de-la-competitivite-de-lue-2024-09-09_nl"}, {"label": "Jones Day, CBAM", "url": "https://www.jonesday.com/en/insights/2026/03/the-cbam-definitive-phase-between-regulatory-ambition-and-political-hesitation"}, {"label": "Test-Aankoop, ETS2", "url": "https://www.test-aankoop.be/woning-energie/gas-elektriciteit-mazout-pellets/dossier/koolstofheffing-ets2"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}],
         spNote: "Spreiden betekent niet ontsnappen aan belastingen. Wie in België of Nederland woont, blijft daar belastbaar op zijn wereldwijde inkomen en meldt buitenlandse rekeningen aan de fiscus. Ook Paraguay heeft risico’s, zoals de wisselkoers, de afstand en een ander rechtssysteem. Daarom bouwen wij samen met u legaal en transparant een tweede basis op, met erkende lokale partners. Deze informatie is geen beleggingsadvies en geeft de stand van oktober 2026 weer.",
         dedTitle: "Ruime aftrekbare kosten",
         dedIntro: "Niet alleen de tarieven zijn lager. In Paraguay mag u ook veel meer kosten aftrekken, zowel in uw vennootschap als in uw personenbelasting.",
@@ -606,31 +674,47 @@ class Component extends DCLogic {
         psStat: "± € 560",
         psStatLabel: "per maand voor een werknemer aan het minimumloon in Paraguay, tegenover ± € 3.200 in België",
         spLess: "Lees minder",
-        apEyebrow: 'Onze aanpak', apTitle: 'Eén regisseur voor het hele traject.',
-        apText: 'Een bedrijf opstarten, een nieuwe markt aanboren of investeren in een land dat groeit: u hoeft het niet alleen uit te zoeken. Wij openen ons netwerk in Paraguay en coördineren elke stap, tot u er met beide voeten op de grond staat.',
+        sp1Items: ["Woning", "Inkomen", "Vennootschap", "Spaargeld", "Pensioen"],
+        sp1Flag: "Eén land · één munt · één overheid",
+        sp2Title: "Europa beweegt in één richting.",
+        sp2Intro: "Spreiden binnen Europa helpt maar half, want de Europese landen gaan dezelfde kant op: hogere belastingen op vermogen, meer controle op uw geld en duurder ondernemen.",
+        sp2Uncertain: "Daarbovenop komt de onzekerheid. Regels rond ondernemen en belastingen veranderen voortdurend, onder impact van Europa én door de manier waarop elk land die regels zelf invult. Wie vandaag plant, weet niet welke regels over vijf jaar gelden.",
+        sp2Close: "Wie echt wil spreiden, kijkt ook buiten Europa.",
+        psShow: "Bekijk de vergelijking",
+        psHide: "Verberg de vergelijking",
+        qzEyebrow: "Zelftest",
+        qzTitle: "Hoe gespreid bent u?",
+        qzIntro: "Acht korte vragen. Kies telkens wat het best bij u past, en zie meteen hoe afhankelijk u bent van één land.",
+        qzQs: [["Waar staat uw woning?", ["In België of Nederland", "Ook elders in Europa", "Ook buiten Europa"]], ["Waar komt uw inkomen vandaan?", ["Uit België of Nederland", "Ook uit andere Europese landen", "Ook van buiten Europa"]], ["Waar is uw vennootschap gevestigd?", ["In België of Nederland, of ik heb er geen", "Ook elders in Europa", "Ook buiten Europa"]], ["Waar staat uw spaargeld?", ["Bij banken in België of Nederland", "Ook bij banken elders in Europa", "Ook bij een bank buiten Europa"]], ["In welke munt zit uw vermogen?", ["Alleen in euro", "Ook in een andere Europese munt", "Ook in een munt van buiten Europa"]], ["Waar zitten uw beleggingen?", ["Vooral in België of Nederland, of ik heb er geen", "Gespreid over Europa", "Ook buiten Europa"]], ["Waar bouwt u pensioen op?", ["Alleen in België of Nederland", "Ook elders in Europa", "Ook buiten Europa"]], ["Heeft u verblijfsrecht buiten Europa?", ["Nee", "Ik ben het aan het bekijken", "Ja"]]],
+        qzCount: "van 8 vragen beantwoord",
+        qzScoreLabel: "Uw score",
+        qzResults: [{"title": "Sterk geconcentreerd", "text": "Bijna alles hangt af van één land. Een financiële scan toont waar u kunt beginnen met spreiden."}, {"title": "Deels gespreid", "text": "U zette al stappen, maar uw vermogen blijft grotendeels in Europa. Een financiële scan toont wat de volgende stap kan zijn."}, {"title": "Goed gespreid", "text": "U bent al ver. Een financiële scan helpt om het geheel op elkaar af te stemmen."}],
+        qzCta: "Bespreek uw uitslag in een gratis kennismaking",
+        qzReset: "Opnieuw beginnen",
+        qzNote: "Deze test geeft een algemene indicatie en is geen persoonlijk advies. Uw antwoorden worden nergens bewaard, tenzij u daarna het contactformulier verstuurt.",
+        qzSummaryPre: "Zelftest",
+        cmpEyebrow: "Bestemmingen vergeleken",
+        cmpTitle: "Buiten Europa: waarom wij voor Paraguay kiezen.",
+        cmpIntro: "Er zijn meerdere bestemmingen buiten Europa. Wij vergeleken de bekendste op wat voor ondernemers telt: hoe u er verblijfsrecht krijgt, wat dat minimaal kost en hoeveel belasting een vennootschap betaalt.",
+        cmpCols: ["Bestemming", "Verblijf via investering", "Minimale investering", "Vennootschapsbelasting"],
+        cmpRows: [["Paraguay", "Investor Pass: meteen permanente residentie", "± € 179.000 (200.000 US-dollar)", "10%"], ["Dubai (VAE)", "Golden Visa: 10 jaar, verlengbaar", "± € 490.000 (2 miljoen dirham)", "9% op winst boven ± € 90.000, daaronder 0%"], ["Panama", "Gekwalificeerde investeerder: meteen permanente residentie", "± € 270.000 bij nieuwbouw, ± € 450.000 bij bestaand vastgoed", "25%, alleen op inkomen uit Panama"], ["Uruguay", "Fiscale residentie met belastingvoordeel via vastgoed", "± € 1,8 miljoen (12,5 miljoen UI)", "25%"]],
+        cmpClose: "Paraguay combineert de laagste instap voor een permanente residentie met 10% vennootschapsbelasting en vastgoed dat nog betaalbaar is. Daarom is het onze voorkeur. Welke bestemming bij u past, hangt af van uw situatie: dat bekijken we in uw financiële scan.",
+        cmpNote: "Omgerekend aan 1 euro = 1,116 US-dollar. Voorwaarden zoals bekend in december 2026; ze kunnen snel wijzigen.",
+        apEyebrow: 'Onze aanpak', apTitle: "Alles begint bij uw financiële scan.",
+        apText: "Om u goed te begeleiden, moeten we uw situatie kennen. Daarom brengen we eerst uw persoonlijke en financiële situatie volledig in kaart. Zo kunnen we iedereen rond u gericht aansturen: notaris, bank en boekhouder in België of Nederland, en advocaat, bank en projectontwikkelaar ter plaatse.",
         pillars: [
-          { n: '01', title: 'Zakelijke verkenning', text: 'Een sectorscan voor uw activiteit en introducties bij lokale bedrijven, verdelers en de Kamer van Koophandel.' },
+          { n: "01", title: "Financiële scan", text: "Uw gezin, inkomen, vermogen, pensioen en plannen volledig in kaart, met concrete conclusies en uw persoonlijk stappenplan." },
           { n: '02', title: 'Residentie en administratie', text: 'Investor Pass of residentie, cédula en fiscaal nummer, met een volledig dossier vóór u vertrekt.' },
           { n: '03', title: 'Bankrelatie', text: 'Een rekening bij een solide lokale partner en een duidelijke planning van uw betalingen tijdens de bouw.' },
           { n: '04', title: 'Vastgoed en beheer', text: 'Met erkende lokale partners: selectie, juridische controle, bouwopvolging, verhuur en lokaal beheer.' }
         ],
         trEyebrow: 'Het traject', trTitle: 'Van eerste gesprek tot vaste voet in Paraguay.',
         stepWord: 'Stap', home: 'Thuis',
-        steps: [
-          ['Kennismaking en intake', 'Uw doelen, uw sector, en een masterclass over Paraguay.'],
-          ['Voorbereiding', 'Documenten, apostilles, sectorscan en uw persoonlijk stappenplan.'],
-          ['Verkenningsreis', 'Partners, projecten en bedrijfsbezoeken, met begeleiding ter plaatse.'],
-          ['Vestiging en bank', 'Residentie, cédula, fiscaal nummer en bankrekening.'],
-          ['Ondernemen en investeren', 'Uw bedrijf opstarten, vastgoed aankopen, of allebei.']
-        ],
-        pkEyebrow: 'Pakketten', pkTitle: 'Drie pakketten, op uw tempo.',
-        pkText: 'U kiest zelf welke stappen u zet. Wij werken met vaste prijzen die we graag in een persoonlijk gesprek toelichten. Onze vergoeding hangt nooit af van het bedrag dat u investeert.',
+        steps: [["Kennismaking en intake", "Uw doelen, uw situatie en de documenten die we van u nodig hebben."], ["Financiële scan", "Wij brengen uw situatie volledig in kaart en bespreken de conclusies, met uw persoonlijk stappenplan."], ["Verkenningsreis", "Advocaat, banken, projecten, notaris en beheerder, met begeleiding ter plaatse."], ["Residentie en bank", "Residentie, cédula, fiscaal nummer, bankrekening en betalingsroute."], ["Investeren", "Selectie en juridische controle van een project, aankoop, opvolging van de bouw en verhuur."]],
+        pkEyebrow: 'Pakketten', pkTitle: "Twee pakketten, op uw tempo.",
+        pkText: "U kiest zelf welke stappen u zet. Wij werken met vaste prijzen die we graag in een persoonlijk gesprek toelichten.",
         exVat: 'excl. btw', exVatTrip: 'excl. btw, zonder reis',
-        pk: [
-          ['Basistraject', ['Intake en masterclass', 'Sectorscan voor uw activiteit', 'Documenten en apostilles', 'Persoonlijk stappenplan']],
-          ['Residentie en bank', ['Begeleiding ter plaatse', 'Bedrijfsbezoeken in uw sector', 'Residentie, cédula en fiscaal nummer', 'Bankrekening en betalingsplanning']],
-          ['Investeerder', ['Selectie via erkende partners', 'Juridische controle', 'Opvolging van de bouw', 'Oplevering en overdracht aan beheer']]
-        ],
+        pk: [["Basistraject – thuis", ["Kennismakings- en intakegesprek", "Ophaling van uw gegevens", "Uw financiële scan", "Bespreking met persoonlijk stappenplan"]], ["Residentie, bank en investering – in Paraguay", ["Verkenningsreis met begeleiding ter plaatse", "Residentie, cédula en fiscaal nummer", "Bankrekening en betalingsroute", "Selectie, juridische controle en opvolging van de bouw", "Oplevering en verhuur via een lokale beheerder"]]],
         pkFoot: 'De reis wordt apart geboekt via ons partner-reisbureau. Kosten van derden (overheid, notaris, advocaat, vertalingen) zijn niet inbegrepen.',
         abEyebrow: 'Over ons', abTitle: 'Twee ondernemers die de weg zelf gingen.',
         abText: 'Marion kwam al regelmatig in Paraguay en zag er de kansen; Andy zag er een onderneming in. Eerst gingen we zelf de weg: we investeerden er in vastgoed en richtten er onze eigen vennootschap op. Zo leerden we het traject van binnenuit kennen, met alle stappen en valkuilen. De kansen bleken te groot om voor onszelf te houden. Daarom startten we Valtora Alliance, om u te begeleiden zoals we zelf begeleid hadden willen worden: persoonlijk, nuchter en met kennis van zaken.',
@@ -639,7 +723,7 @@ class Component extends DCLogic {
         marionBio: 'Twee jaar geleden zocht Marion een back-upplan voor Europa en kwam ze uit bij Paraguay. Wat begon als een verzekering, werd al snel meer. Ze ontdekte een land vol mogelijkheden, met een groeiende economie, ondernemende mensen en ruimte om iets op te bouwen. Inmiddels noemt ze zichzelf zonder overdrijven een echte Paraguay-lover. Na meer dan twintig jaar als office- en marketingmanager bouwde ze acht jaar lang iAssist uit, een administratief kantoor voor kmo’s dat ze onlangs verkocht. Het ondernemen zit haar in het bloed, en haar grootste drijfveer is andere ondernemers vooruithelpen, op elk vlak. Ze kent hun zorgen van binnenuit en weet hoeveel rust een goed plan B geeft. Die rust wil ze nu ook anderen bieden: een tweede basis buiten Europa, stap voor stap en zonder verrassingen. Moeder van twee volwassen kinderen, en dus gewend om vooruit te kijken en te denken.',
         notTitle: 'Wat wij bewust niet doen',
         notItems: ['Geen beleggingsadvies: daarvoor werken we met erkende financiële partners.', 'Geen vastgoedmakelaardij: aankopen lopen via erkende lokale makelaars en notarissen.', 'Geen beheer van uw geld: betalingen gaan rechtstreeks naar de begunstigde.', 'U beslist altijd zelf.'],
-        ctTitle: 'Zullen we kennismaken?', ctText: 'Een eerste gesprek van een half uur is gratis en vrijblijvend. Daarna weet u of Paraguay bij u past.',
+        ctTitle: 'Zullen we kennismaken?', ctText: "Een eerste gesprek van een half uur is gratis en vrijblijvend. Daarna weet u of en hoe spreiding buiten Europa bij u past.",
         phoneAndy: '+32 499 11 75 98', phoneMarion: '+32 474 58 26 85', emailLine: 'E-mail:',
         formLabel: 'Contactformulier', fName: 'Naam', fEmail: 'E-mail', fCountry: 'Land', fQuestion: 'Waar kunnen we u mee helpen?', fSend: 'Verstuur',
         countries: ['Nederland', 'België', 'Duitsland', 'Ander land'],
@@ -650,8 +734,8 @@ class Component extends DCLogic {
         navLabel: 'Main menu', navSpread: "Why diversify", navApproach: 'Approach', navJourney: 'Journey', navPackages: 'Packages', navAbout: 'About us', navCta: 'Book an introduction', langLabel: 'Language',
         heroEyebrow: 'Guidance programme Paraguay',
         heroTitle: 'Your next step lies beyond Europe.',
-        heroText: 'We guide entrepreneurs from the Netherlands and Belgium in exploring business opportunities, settling and investing in Paraguay. With a local network and a single point of contact in your own language.',
-        heroCta1: 'Book a free introduction', heroCta2: 'See the journey',
+        heroText: "Having everything in one country is a risk too. We help entrepreneurs diversify deliberately, beyond Europe as well, based on their complete financial situation.",
+        heroCta1: 'Book a free introduction', heroCta2: "How diversified are you?",
         heroImgAlt: 'Illuminated residential tower and rooftop pool in Asunción at night',
         whyEyebrow: 'Why Paraguay', whyTitle: 'A growing economy at the heart of South America.',
         why1Title: 'Growing economy', why1Text: 'A stable currency, a stable and simple tax framework, a young population and an economy that keeps growing.',
@@ -672,7 +756,7 @@ class Component extends DCLogic {
           { v: '60%', label: 'of maquila exports went to Brazil in 2024' },
           { v: '71%', label: 'of the 292 maquila companies were set up by Brazilian firms' }
         ],
-        merNote: 'Free trade within Mercosur is subject to conditions, such as rules of origin. We assess which advantages apply to your product in the sector scan.',
+        merNote: "Free trade within Mercosur is subject to conditions, such as rules of origin. We assess which advantages apply to your product together with our local partners.",
         merSrcEc: 'European Commission, EU–Mercosur',
         reShow: 'See prices and rents', reHide: 'Hide the figures',
         reTitle: 'Real estate in Asunción',
@@ -725,8 +809,8 @@ class Component extends DCLogic {
         srcLabel: 'Sources:', src1: 'World Bank, GDP growth', src2: 'World Bank via georank, median age', src3: 'Ratio, BCP exchange rate', src4: 'Forbes Paraguay (MEF), exports', srcDate: 'Figures as known in October 2026.',
         spEyebrow: "Why diversify beyond Europe",
         spTitle: "Everything in one place is a risk too.",
-        spIntro: "If your assets, income and home are all in one country, you depend on one government, one currency and one economy. In Belgium, the Netherlands and Europe, the rules are changing fast. Here are the facts, with sources.",
-        spCards: [{"tag": "Belgium", "title": "The bill for wealth is rising", "stat": "10%", "statLabel": "capital gains tax on shares, funds and crypto since 1 January 2026", "items": ["The securities account tax doubles from 0.15% to 0.30% on accounts above € 1 million.", "Withholding tax on dividends rises under some regimes. Early distribution of the liquidation reserve is taxed at 30%.", "According to the European Commission, the budget deficit will rise from 5.3% in 2025 to 5.9% in 2027, the highest in the eurozone after France."], "src": [{"label": "Securex", "url": "https://www.securex.be/nl/lex4you/werkgever/nieuws/nieuwe-meerwaardebelasting-vanaf-1-januari-2026"}, {"label": "De Belegger", "url": "https://www.debelegger.nl/post/steeds-hogere-belastingen-treffen-belgische-beleggers-en-ondernemers"}, {"label": "Belga / European Commission", "url": "https://www.belganewsagency.eu/european-commission-estimates-belgian-budget-deficit-could-rise-to-59-per-cent-by-2027"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Netherlands", "title": "Tax on gains you have not made yet", "stat": "36%", "statLabel": "proposed box 3 rate on actual returns, from 2028", "items": ["Price gains on shares, bonds and crypto will be taxed every year, even if you have not sold.", "The lower house approved the bill in February 2026. The senate postponed its vote in June 2026 and has not yet decided.", "Real estate and start-ups are only taxed on sale."], "src": [{"label": "SRA", "url": "https://www.sra.nl/dossiers/dossier-hoge-raad-box-3/box-3-vanaf-2027/box-3-een-overzichtsartikel-met-de-belangrijkste-verwijzingen-box-3-vanaf-2027"}, {"label": "Raisin", "url": "https://www.raisin.com/nl-nl/nieuws/tweede-kamer-akkoord-met-vermogensaanwasbelasting-box-3-2028/"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europe", "title": "More control over your money", "stat": "€ 10,000", "statLabel": "maximum cash payment across the EU from 2027 (already € 3,000 in Belgium)", "items": ["Since 2026, crypto platforms automatically report your data to the tax authorities.", "The European Commission wants to steer the € 10 trillion in Europeans’ savings towards European priorities, including defence.", "The statutory deposit guarantee is limited to € 100,000 per person per bank."], "src": [{"label": "Baker McKenzie, EU anti-money laundering rules", "url": "https://insightplus.bakermckenzie.com/bm/financial-institutions_1/european-union-new-eu-ruleshave-been-adoptedto-combat-money-laundering-and-terrorist-financing"}, {"label": "VRT NWS", "url": "https://www.vrt.be/vrtnws/nl/2025/04/04/check-europees-spaargeld-investeren-in-defensie/"}, {"label": "Cuatrecasas", "url": "https://www.cuatrecasas.com/en/global/tax/art/european-commission-savings-investment-accounts"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europe", "title": "Doing business is getting more expensive", "stat": "2 to 3×", "statLabel": "higher electricity prices for European companies than in the US, according to the Draghi report for the European Commission", "items": ["Natural gas costs European companies 4 to 5 times more than in the US.", "Since 2026, importers pay a carbon levy (CBAM) on steel, aluminium, cement and fertiliser, among others, with considerable extra paperwork.", "From 2028, a carbon price applies to fuel and heating (ETS2). Belgian consumer group Test-Aankoop estimates the extra cost at € 250 to € 400 per household per year."], "src": [{"label": "European Commission, Draghi report", "url": "https://belgium.representation.ec.europa.eu/actualites/mario-draghi-presente-son-rapport-sur-lavenir-de-la-competitivite-de-lue-2024-09-09_nl"}, {"label": "Jones Day, CBAM", "url": "https://www.jonesday.com/en/insights/2026/03/the-cbam-definitive-phase-between-regulatory-ambition-and-political-hesitation"}, {"label": "Test-Aankoop, ETS2", "url": "https://www.test-aankoop.be/woning-energie/gas-elektriciteit-mazout-pellets/dossier/koolstofheffing-ets2"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Concentration risk", "title": "One country, one currency, one government", "stat": "3", "statLabel": "risks outside your control: taxes, currency and regulation", "items": ["Taxes and rules can change quickly, as recent years have shown.", "If your assets, income and home are in the same country, a single decision affects all of them at once.", "Diversifying across countries and currencies makes you less dependent on one policy."], "src": [], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Paraguay", "title": "A counterweight in full growth", "stat": "10%", "statLabel": "corporate income tax, in a simple system with no inheritance tax", "items": ["Almost all electricity comes from the Itaipú and Yacyretá hydropower dams: renewable and cheap.", "No carbon levy, a young population and a strong currency.", "From Paraguay you reach the Mercosur market of almost 300 million people."], "src": [{"label": "PwC Tax Summaries", "url": "https://taxsummaries.pwc.com/paraguay"}, {"label": "Wikipedia, Energy in Paraguay", "url": "https://en.wikipedia.org/wiki/Energy_in_Paraguay"}, {"label": "Council of the EU, EU-Mercosur", "url": "https://www.consilium.europa.eu/en/infographics/eu-mercosur-trade/"}], "cardBg": "#0B2545", "fg": "#FFFFFF", "sub": "#D3DDE8", "tagc": "#E4C25C", "line": "#2A4A72"}],
+        spIntro: "Most entrepreneurs have their home, income, company, savings and pension in one country. That means one country, one currency and one government deciding on all of it. If something changes there, it hits everything at once.",
+        spCards: [{"tag": "Belgium", "title": "The bill for wealth is rising", "stat": "10%", "statLabel": "capital gains tax on shares, funds and crypto since 1 January 2026", "items": ["The securities account tax doubles from 0.15% to 0.30% on accounts above € 1 million.", "Withholding tax on dividends rises under some regimes. Early distribution of the liquidation reserve is taxed at 30%.", "According to the European Commission, the budget deficit will rise from 5.3% in 2025 to 5.9% in 2027, the highest in the eurozone after France."], "src": [{"label": "Securex", "url": "https://www.securex.be/nl/lex4you/werkgever/nieuws/nieuwe-meerwaardebelasting-vanaf-1-januari-2026"}, {"label": "De Belegger", "url": "https://www.debelegger.nl/post/steeds-hogere-belastingen-treffen-belgische-beleggers-en-ondernemers"}, {"label": "Belga / European Commission", "url": "https://www.belganewsagency.eu/european-commission-estimates-belgian-budget-deficit-could-rise-to-59-per-cent-by-2027"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Netherlands", "title": "Tax on gains you have not made yet", "stat": "36%", "statLabel": "proposed box 3 rate on actual returns, from 2028", "items": ["Price gains on shares, bonds and crypto will be taxed every year, even if you have not sold.", "The lower house approved the bill in February 2026. The senate postponed its vote in June 2026 and has not yet decided.", "Real estate and start-ups are only taxed on sale."], "src": [{"label": "SRA", "url": "https://www.sra.nl/dossiers/dossier-hoge-raad-box-3/box-3-vanaf-2027/box-3-een-overzichtsartikel-met-de-belangrijkste-verwijzingen-box-3-vanaf-2027"}, {"label": "Raisin", "url": "https://www.raisin.com/nl-nl/nieuws/tweede-kamer-akkoord-met-vermogensaanwasbelasting-box-3-2028/"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europe", "title": "More control over your money", "stat": "€ 10,000", "statLabel": "maximum cash payment across the EU from 2027 (already € 3,000 in Belgium)", "items": ["Since 2026, crypto platforms automatically report your data to the tax authorities.", "The European Commission wants to steer the € 10 trillion in Europeans’ savings towards European priorities, including defence.", "The statutory deposit guarantee is limited to € 100,000 per person per bank."], "src": [{"label": "Baker McKenzie, EU anti-money laundering rules", "url": "https://insightplus.bakermckenzie.com/bm/financial-institutions_1/european-union-new-eu-ruleshave-been-adoptedto-combat-money-laundering-and-terrorist-financing"}, {"label": "VRT NWS", "url": "https://www.vrt.be/vrtnws/nl/2025/04/04/check-europees-spaargeld-investeren-in-defensie/"}, {"label": "Cuatrecasas", "url": "https://www.cuatrecasas.com/en/global/tax/art/european-commission-savings-investment-accounts"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europe", "title": "Doing business is getting more expensive", "stat": "2 to 3×", "statLabel": "higher electricity prices for European companies than in the US, according to the Draghi report for the European Commission", "items": ["Natural gas costs European companies 4 to 5 times more than in the US.", "Since 2026, importers pay a carbon levy (CBAM) on steel, aluminium, cement and fertiliser, among others, with considerable extra paperwork.", "From 2028, a carbon price applies to fuel and heating (ETS2). Belgian consumer group Test-Aankoop estimates the extra cost at € 250 to € 400 per household per year."], "src": [{"label": "European Commission, Draghi report", "url": "https://belgium.representation.ec.europa.eu/actualites/mario-draghi-presente-son-rapport-sur-lavenir-de-la-competitivite-de-lue-2024-09-09_nl"}, {"label": "Jones Day, CBAM", "url": "https://www.jonesday.com/en/insights/2026/03/the-cbam-definitive-phase-between-regulatory-ambition-and-political-hesitation"}, {"label": "Test-Aankoop, ETS2", "url": "https://www.test-aankoop.be/woning-energie/gas-elektriciteit-mazout-pellets/dossier/koolstofheffing-ets2"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}],
         spNote: "Diversifying does not mean escaping taxes. If you live in Belgium or the Netherlands, you remain taxable there on your worldwide income and must report foreign accounts. Paraguay has risks too, such as exchange rates, distance and a different legal system. That is why we help you build a second base legally and transparently, with licensed local partners. This information is not investment advice and reflects the situation in October 2026.",
         dedTitle: "Generous deductible expenses",
         dedIntro: "It is not just the rates that are lower. In Paraguay you can also deduct far more expenses, both in your company and in your personal income tax.",
@@ -745,31 +829,47 @@ class Component extends DCLogic {
         psStat: "± € 560",
         psStatLabel: "per month for an employee on the minimum wage in Paraguay, compared with ± € 3,200 in Belgium",
         spLess: "Read less",
-        apEyebrow: 'Our approach', apTitle: 'One coordinator for the entire journey.',
-        apText: 'Starting a company, opening up a new market or investing in a growing country: you don’t have to figure it out alone. We open up our network in Paraguay and coordinate every step, until you are firmly established there.',
+        sp1Items: ["Home", "Income", "Company", "Savings", "Pension"],
+        sp1Flag: "One country · one currency · one government",
+        sp2Title: "Europe is moving in one direction.",
+        sp2Intro: "Diversifying within Europe only goes halfway, because European countries are heading the same way: higher taxes on wealth, more control over your money and more expensive business.",
+        sp2Uncertain: "On top of that comes uncertainty. Rules on doing business and taxation keep changing, driven by Europe and by the way each country applies those rules itself. If you plan today, you do not know which rules will apply in five years.",
+        sp2Close: "If you really want to diversify, you look beyond Europe too.",
+        psShow: "See the comparison",
+        psHide: "Hide the comparison",
+        qzEyebrow: "Self-test",
+        qzTitle: "How diversified are you?",
+        qzIntro: "Eight short questions. Choose what fits you best each time, and see straight away how dependent you are on one country.",
+        qzQs: [["Where is your home?", ["In Belgium or the Netherlands", "Also elsewhere in Europe", "Also outside Europe"]], ["Where does your income come from?", ["From Belgium or the Netherlands", "Also from other European countries", "Also from outside Europe"]], ["Where is your company based?", ["In Belgium or the Netherlands, or I have none", "Also elsewhere in Europe", "Also outside Europe"]], ["Where are your savings held?", ["With banks in Belgium or the Netherlands", "Also with banks elsewhere in Europe", "Also with a bank outside Europe"]], ["Which currency are your assets in?", ["Only in euros", "Also in another European currency", "Also in a currency from outside Europe"]], ["Where are your investments?", ["Mainly in Belgium or the Netherlands, or I have none", "Spread across Europe", "Also outside Europe"]], ["Where are you building up your pension?", ["Only in Belgium or the Netherlands", "Also elsewhere in Europe", "Also outside Europe"]], ["Do you have a right of residence outside Europe?", ["No", "I am looking into it", "Yes"]]],
+        qzCount: "of 8 questions answered",
+        qzScoreLabel: "Your score",
+        qzResults: [{"title": "Highly concentrated", "text": "Almost everything depends on one country. A financial scan shows where you can start diversifying."}, {"title": "Partly diversified", "text": "You have taken steps, but your assets remain largely in Europe. A financial scan shows what the next step could be."}, {"title": "Well diversified", "text": "You are well on your way. A financial scan helps to align everything."}],
+        qzCta: "Discuss your result in a free introduction",
+        qzReset: "Start again",
+        qzNote: "This test gives a general indication and is not personal advice. Your answers are not stored, unless you then send the contact form.",
+        qzSummaryPre: "Self-test",
+        cmpEyebrow: "Destinations compared",
+        cmpTitle: "Beyond Europe: why we choose Paraguay.",
+        cmpIntro: "There are several destinations outside Europe. We compared the best known on what matters to entrepreneurs: how you obtain a right of residence, what it costs at a minimum and how much tax a company pays.",
+        cmpCols: ["Destination", "Residence through investment", "Minimum investment", "Corporate tax"],
+        cmpRows: [["Paraguay", "Investor Pass: permanent residence straight away", "± € 179,000 (200,000 US dollars)", "10%"], ["Dubai (UAE)", "Golden Visa: 10 years, renewable", "± € 490,000 (2 million dirhams)", "9% on profit above ± € 90,000, 0% below"], ["Panama", "Qualified Investor: permanent residence straight away", "± € 270,000 for new-build, ± € 450,000 for resale property", "25%, only on income from Panama"], ["Uruguay", "Tax residence with tax benefits through real estate", "± € 1.8 million (12.5 million UI)", "25%"]],
+        cmpClose: "Paraguay combines the lowest entry point for permanent residence with 10% corporate tax and real estate that is still affordable. That is why it is our preference. Which destination suits you depends on your situation: we look at that in your financial scan.",
+        cmpNote: "Converted at 1 euro = 1.116 US dollars. Conditions as known in December 2026; they can change quickly.",
+        apEyebrow: 'Our approach', apTitle: "It all starts with your financial scan.",
+        apText: "To guide you well, we need to know your situation. That is why we first map out your personal and financial situation in full. This lets us direct everyone around you: notary, bank and accountant in Belgium or the Netherlands, and lawyer, bank and developer on the ground.",
         pillars: [
-          { n: '01', title: 'Business exploration', text: 'A sector scan for your business and introductions to local companies, distributors and the Chamber of Commerce.' },
+          { n: "01", title: "Financial scan", text: "Your family, income, assets, pension and plans fully mapped out, with concrete conclusions and your personal roadmap." },
           { n: '02', title: 'Residency and administration', text: 'Investor Pass or residency, cédula and tax number, with a complete file before you leave.' },
           { n: '03', title: 'Banking', text: 'An account with a solid local partner and clear planning of your payments during construction.' },
           { n: '04', title: 'Real estate and management', text: 'With licensed local partners: selection, legal checks, construction follow-up, rental and local management.' }
         ],
         trEyebrow: 'The journey', trTitle: 'From first conversation to a firm foothold in Paraguay.',
         stepWord: 'Step', home: 'At home',
-        steps: [
-          ['Introduction and intake', 'Your goals, your sector, and a masterclass on Paraguay.'],
-          ['Preparation', 'Documents, apostilles, sector scan and your personal roadmap.'],
-          ['Exploration trip', 'Partners, projects and company visits, with on-site guidance.'],
-          ['Settling and banking', 'Residency, cédula, tax number and bank account.'],
-          ['Doing business and investing', 'Start your company, buy property, or both.']
-        ],
-        pkEyebrow: 'Packages', pkTitle: 'Three packages, at your own pace.',
-        pkText: 'You decide which steps to take. We work with fixed prices, which we are happy to explain in a personal conversation. Our fee never depends on the amount you invest.',
+        steps: [["Introduction and intake", "Your goals, your situation and the documents we need from you."], ["Financial scan", "We map out your situation in full and discuss the conclusions, with your personal roadmap."], ["Exploration trip", "Lawyer, banks, projects, notary and property manager, with guidance on the ground."], ["Residency and bank", "Residency, cédula, tax number, bank account and payment route."], ["Investing", "Selection and legal check of a project, purchase, construction follow-up and rental."]],
+        pkEyebrow: 'Packages', pkTitle: "Two packages, at your own pace.",
+        pkText: "You decide which steps to take. We work with fixed prices, which we are happy to explain in a personal conversation.",
         exVat: 'excl. VAT', exVatTrip: 'excl. VAT, travel not included',
-        pk: [
-          ['Basic programme', ['Intake and masterclass', 'Sector scan for your business', 'Documents and apostilles', 'Personal roadmap']],
-          ['Residency and banking', ['On-site guidance', 'Company visits in your sector', 'Residency, cédula and tax number', 'Bank account and payment planning']],
-          ['Investor', ['Selection through licensed partners', 'Legal checks', 'Construction follow-up', 'Handover and transfer to management']]
-        ],
+        pk: [["Basic programme – at home", ["Introduction and intake meeting", "Collecting your information", "Your financial scan", "Review with your personal roadmap"]], ["Residency, banking and investment – in Paraguay", ["Exploration trip with guidance on the ground", "Residency, cédula and tax number", "Bank account and payment route", "Selection, legal check and construction follow-up", "Completion and rental through a local property manager"]]],
         pkFoot: 'Travel is booked separately through our partner travel agency. Third-party costs (government, notary, lawyer, translations) are not included.',
         abEyebrow: 'About us', abTitle: 'Two entrepreneurs who went first.',
         abText: 'Marion was already a regular visitor to Paraguay and saw the opportunities; Andy saw a business in them. We went first ourselves: we invested in real estate there and set up our own company. That is how we got to know the process from the inside, with every step and every pitfall. The opportunities turned out to be too big to keep to ourselves. So we started Valtora Alliance, to guide you the way we would have wanted to be guided: personally, down to earth and with real expertise.',
@@ -778,7 +878,7 @@ class Component extends DCLogic {
         marionBio: 'Two years ago, Marion was looking for a backup plan for Europe and found Paraguay. What started as an insurance policy soon became much more. She discovered a country full of opportunity, with a growing economy, enterprising people and room to build something. Today she calls herself, without exaggeration, a true Paraguay lover. After more than twenty years as an office and marketing manager, she spent eight years building iAssist, an administrative office for SMEs that she recently sold. Entrepreneurship runs in her blood, and her greatest drive is helping other entrepreneurs move forward in every way. She knows their concerns from the inside and how much peace of mind a good plan B brings. That peace of mind is what she now wants to offer others: a second base outside Europe, step by step and without surprises. Mother of two grown-up children, and so used to looking and thinking ahead.',
         notTitle: 'What we deliberately do not do',
         notItems: ['No investment advice: for that we work with licensed financial partners.', 'No real estate brokerage: purchases go through licensed local agents and notaries.', 'No management of your money: payments go directly to the beneficiary.', 'You always decide for yourself.'],
-        ctTitle: 'Shall we get acquainted?', ctText: 'A first conversation of half an hour is free and without obligation. Afterwards you will know whether Paraguay suits you.',
+        ctTitle: 'Shall we get acquainted?', ctText: "A first conversation of half an hour is free and without obligation. Afterwards you will know whether and how diversifying beyond Europe suits you.",
         phoneAndy: '+32 499 11 75 98', phoneMarion: '+32 474 58 26 85', emailLine: 'Email:',
         formLabel: 'Contact form', fName: 'Name', fEmail: 'Email', fCountry: 'Country', fQuestion: 'How can we help you?', fSend: 'Send',
         countries: ['Netherlands', 'Belgium', 'Germany', 'Other country'],
@@ -789,8 +889,8 @@ class Component extends DCLogic {
         navLabel: 'Hauptmenü', navSpread: "Warum streuen", navApproach: 'Ansatz', navJourney: 'Ablauf', navPackages: 'Pakete', navAbout: 'Über uns', navCta: 'Kennenlernen vereinbaren', langLabel: 'Sprache',
         heroEyebrow: 'Begleitprogramm Paraguay',
         heroTitle: 'Ihr nächster Schritt liegt außerhalb Europas.',
-        heroText: 'Wir begleiten Unternehmer aus den Niederlanden und Belgien bei der Markterkundung, der Niederlassung und bei Investitionen in Paraguay. Mit einem lokalen Netzwerk und einem festen Ansprechpartner in Ihrer Sprache.',
-        heroCta1: 'Kostenloses Erstgespräch vereinbaren', heroCta2: 'Ablauf ansehen',
+        heroText: "Alles in einem Land ist auch ein Risiko. Wir helfen Unternehmern, bewusst zu streuen, auch außerhalb Europas, auf Grundlage ihrer gesamten finanziellen Situation.",
+        heroCta1: 'Kostenloses Erstgespräch vereinbaren', heroCta2: "Wie breit gestreut sind Sie?",
         heroImgAlt: 'Beleuchteter Wohnturm und Dachpool in Asunción bei Nacht',
         whyEyebrow: 'Warum Paraguay', whyTitle: 'Eine wachsende Wirtschaft im Herzen Südamerikas.',
         why1Title: 'Wachstumsmarkt', why1Text: 'Eine stabile Währung, ein stabiler und einfacher steuerlicher Rahmen, eine junge Bevölkerung und eine Wirtschaft, die weiter wächst.',
@@ -811,7 +911,7 @@ class Component extends DCLogic {
           { v: '60 %', label: 'der Maquila-Exporte gingen 2024 nach Brasilien' },
           { v: '71 %', label: 'der 292 Maquila-Betriebe wurden von brasilianischen Unternehmen gegründet' }
         ],
-        merNote: 'Der freie Handel innerhalb des Mercosur gilt unter Bedingungen, etwa Ursprungsregeln. Welche Vorteile für Ihr Produkt gelten, prüfen wir gemeinsam in der Branchenanalyse.',
+        merNote: "Der freie Handel innerhalb des Mercosur gilt unter Bedingungen, etwa Ursprungsregeln. Welche Vorteile für Ihr Produkt gelten, prüfen wir gemeinsam mit unseren lokalen Partnern.",
         merSrcEc: 'Europäische Kommission, EU–Mercosur',
         reShow: 'Preise und Mieten ansehen', reHide: 'Zahlen ausblenden',
         reTitle: 'Immobilien in Asunción',
@@ -864,8 +964,8 @@ class Component extends DCLogic {
         srcLabel: 'Quellen:', src1: 'Weltbank, BIP-Wachstum', src2: 'Weltbank über georank, Medianalter', src3: 'Ratio, BCP-Wechselkurs', src4: 'Forbes Paraguay (MEF), Exporte', srcDate: 'Stand der Zahlen: Oktober 2026.',
         spEyebrow: "Warum außerhalb Europas streuen",
         spTitle: "Alles an einem Ort ist auch ein Risiko.",
-        spIntro: "Wer Vermögen, Einkommen und Wohnung in einem einzigen Land hat, hängt von einer Regierung, einer Währung und einer Wirtschaft ab. In Belgien, den Niederlanden und Europa ändern sich die Regeln schnell. Hier die Fakten, mit Quellen.",
-        spCards: [{"tag": "Belgien", "title": "Die Rechnung für Vermögen steigt", "stat": "10 %", "statLabel": "Kapitalertragsteuer auf Aktien, Fonds und Krypto seit dem 1. Januar 2026", "items": ["Die Wertpapierkontosteuer verdoppelt sich von 0,15 % auf 0,30 % bei Depots über 1 Mio. €.", "Die Quellensteuer auf Dividenden steigt in einigen Regelungen. Eine vorzeitige Ausschüttung der Liquidationsrücklage wird mit 30 % besteuert.", "Laut Europäischer Kommission steigt das Haushaltsdefizit von 5,3 % im Jahr 2025 auf 5,9 % im Jahr 2027, nach Frankreich das höchste der Eurozone."], "src": [{"label": "Securex", "url": "https://www.securex.be/nl/lex4you/werkgever/nieuws/nieuwe-meerwaardebelasting-vanaf-1-januari-2026"}, {"label": "De Belegger", "url": "https://www.debelegger.nl/post/steeds-hogere-belastingen-treffen-belgische-beleggers-en-ondernemers"}, {"label": "Belga / Europäische Kommission", "url": "https://www.belganewsagency.eu/european-commission-estimates-belgian-budget-deficit-could-rise-to-59-per-cent-by-2027"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Niederlande", "title": "Steuer auf Gewinne, die Sie noch nicht haben", "stat": "36 %", "statLabel": "vorgeschlagener Satz in Box 3 auf die tatsächliche Rendite, ab 2028", "items": ["Auch nicht realisierte Kursgewinne auf Aktien, Anleihen und Krypto werden jährlich besteuert.", "Die Zweite Kammer hat den Entwurf im Februar 2026 angenommen. Die Erste Kammer hat ihre Abstimmung im Juni 2026 vertagt und noch nicht entschieden.", "Immobilien und Start-ups werden erst beim Verkauf besteuert."], "src": [{"label": "SRA", "url": "https://www.sra.nl/dossiers/dossier-hoge-raad-box-3/box-3-vanaf-2027/box-3-een-overzichtsartikel-met-de-belangrijkste-verwijzingen-box-3-vanaf-2027"}, {"label": "Raisin", "url": "https://www.raisin.com/nl-nl/nieuws/tweede-kamer-akkoord-met-vermogensaanwasbelasting-box-3-2028/"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europa", "title": "Mehr Kontrolle über Ihr Geld", "stat": "10.000 €", "statLabel": "maximale Barzahlung in der gesamten EU ab 2027 (in Belgien bereits 3.000 €)", "items": ["Seit 2026 melden Krypto-Plattformen Ihre Daten automatisch an das Finanzamt.", "Die Europäische Kommission will die 10 Billionen € Ersparnisse der Europäer in europäische Prioritäten lenken, darunter Verteidigung.", "Die gesetzliche Einlagensicherung ist auf 100.000 € pro Person und Bank begrenzt."], "src": [{"label": "Baker McKenzie, EU-Geldwäscheregeln", "url": "https://insightplus.bakermckenzie.com/bm/financial-institutions_1/european-union-new-eu-ruleshave-been-adoptedto-combat-money-laundering-and-terrorist-financing"}, {"label": "VRT NWS", "url": "https://www.vrt.be/vrtnws/nl/2025/04/04/check-europees-spaargeld-investeren-in-defensie/"}, {"label": "Cuatrecasas", "url": "https://www.cuatrecasas.com/en/global/tax/art/european-commission-savings-investment-accounts"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europa", "title": "Unternehmertum wird teurer", "stat": "2 bis 3×", "statLabel": "höhere Strompreise für europäische Unternehmen als in den USA, laut Draghi-Bericht für die Europäische Kommission", "items": ["Erdgas kostet europäische Unternehmen 4 bis 5 Mal mehr als in den USA.", "Seit 2026 zahlen Importeure eine CO2-Abgabe (CBAM) unter anderem auf Stahl, Aluminium, Zement und Dünger, mit viel zusätzlichem Verwaltungsaufwand.", "Ab 2028 gilt ein CO2-Preis auf Kraftstoff und Heizung (ETS2). Die belgische Verbraucherorganisation Test-Aankoop schätzt die Mehrkosten auf 250 bis 400 € pro Haushalt und Jahr."], "src": [{"label": "Europäische Kommission, Draghi-Bericht", "url": "https://belgium.representation.ec.europa.eu/actualites/mario-draghi-presente-son-rapport-sur-lavenir-de-la-competitivite-de-lue-2024-09-09_nl"}, {"label": "Jones Day, CBAM", "url": "https://www.jonesday.com/en/insights/2026/03/the-cbam-definitive-phase-between-regulatory-ambition-and-political-hesitation"}, {"label": "Test-Aankoop, ETS2", "url": "https://www.test-aankoop.be/woning-energie/gas-elektriciteit-mazout-pellets/dossier/koolstofheffing-ets2"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Klumpenrisiko", "title": "Ein Land, eine Währung, eine Regierung", "stat": "3", "statLabel": "Risiken, die Sie nicht selbst steuern: Steuern, Währung und Regulierung", "items": ["Steuern und Regeln können sich schnell ändern, das haben die letzten Jahre gezeigt.", "Liegen Vermögen, Einkommen und Wohnung im selben Land, trifft eine einzige Entscheidung alles gleichzeitig.", "Streuung über Länder und Währungen macht Sie unabhängiger von einer einzigen Politik."], "src": [], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Paraguay", "title": "Ein Gegengewicht im Aufschwung", "stat": "10 %", "statLabel": "Körperschaftsteuer, in einem einfachen System ohne Erbschaftsteuer", "items": ["Fast der gesamte Strom stammt aus den Wasserkraftwerken Itaipú und Yacyretá: erneuerbar und günstig.", "Keine CO2-Abgabe, eine junge Bevölkerung und eine starke Währung.", "Von Paraguay aus erreichen Sie den Mercosur-Markt mit fast 300 Millionen Menschen."], "src": [{"label": "PwC Tax Summaries", "url": "https://taxsummaries.pwc.com/paraguay"}, {"label": "Wikipedia, Energy in Paraguay", "url": "https://en.wikipedia.org/wiki/Energy_in_Paraguay"}, {"label": "Rat der EU, EU-Mercosur", "url": "https://www.consilium.europa.eu/en/infographics/eu-mercosur-trade/"}], "cardBg": "#0B2545", "fg": "#FFFFFF", "sub": "#D3DDE8", "tagc": "#E4C25C", "line": "#2A4A72"}],
+        spIntro: "Die meisten Unternehmer haben Wohnung, Einkommen, Firma, Ersparnisse und Altersvorsorge in einem Land. Das heißt: ein Land, eine Währung und eine Regierung, die über alles entscheidet. Ändert sich dort etwas, trifft es alles gleichzeitig.",
+        spCards: [{"tag": "Belgien", "title": "Die Rechnung für Vermögen steigt", "stat": "10 %", "statLabel": "Kapitalertragsteuer auf Aktien, Fonds und Krypto seit dem 1. Januar 2026", "items": ["Die Wertpapierkontosteuer verdoppelt sich von 0,15 % auf 0,30 % bei Depots über 1 Mio. €.", "Die Quellensteuer auf Dividenden steigt in einigen Regelungen. Eine vorzeitige Ausschüttung der Liquidationsrücklage wird mit 30 % besteuert.", "Laut Europäischer Kommission steigt das Haushaltsdefizit von 5,3 % im Jahr 2025 auf 5,9 % im Jahr 2027, nach Frankreich das höchste der Eurozone."], "src": [{"label": "Securex", "url": "https://www.securex.be/nl/lex4you/werkgever/nieuws/nieuwe-meerwaardebelasting-vanaf-1-januari-2026"}, {"label": "De Belegger", "url": "https://www.debelegger.nl/post/steeds-hogere-belastingen-treffen-belgische-beleggers-en-ondernemers"}, {"label": "Belga / Europäische Kommission", "url": "https://www.belganewsagency.eu/european-commission-estimates-belgian-budget-deficit-could-rise-to-59-per-cent-by-2027"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Niederlande", "title": "Steuer auf Gewinne, die Sie noch nicht haben", "stat": "36 %", "statLabel": "vorgeschlagener Satz in Box 3 auf die tatsächliche Rendite, ab 2028", "items": ["Auch nicht realisierte Kursgewinne auf Aktien, Anleihen und Krypto werden jährlich besteuert.", "Die Zweite Kammer hat den Entwurf im Februar 2026 angenommen. Die Erste Kammer hat ihre Abstimmung im Juni 2026 vertagt und noch nicht entschieden.", "Immobilien und Start-ups werden erst beim Verkauf besteuert."], "src": [{"label": "SRA", "url": "https://www.sra.nl/dossiers/dossier-hoge-raad-box-3/box-3-vanaf-2027/box-3-een-overzichtsartikel-met-de-belangrijkste-verwijzingen-box-3-vanaf-2027"}, {"label": "Raisin", "url": "https://www.raisin.com/nl-nl/nieuws/tweede-kamer-akkoord-met-vermogensaanwasbelasting-box-3-2028/"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europa", "title": "Mehr Kontrolle über Ihr Geld", "stat": "10.000 €", "statLabel": "maximale Barzahlung in der gesamten EU ab 2027 (in Belgien bereits 3.000 €)", "items": ["Seit 2026 melden Krypto-Plattformen Ihre Daten automatisch an das Finanzamt.", "Die Europäische Kommission will die 10 Billionen € Ersparnisse der Europäer in europäische Prioritäten lenken, darunter Verteidigung.", "Die gesetzliche Einlagensicherung ist auf 100.000 € pro Person und Bank begrenzt."], "src": [{"label": "Baker McKenzie, EU-Geldwäscheregeln", "url": "https://insightplus.bakermckenzie.com/bm/financial-institutions_1/european-union-new-eu-ruleshave-been-adoptedto-combat-money-laundering-and-terrorist-financing"}, {"label": "VRT NWS", "url": "https://www.vrt.be/vrtnws/nl/2025/04/04/check-europees-spaargeld-investeren-in-defensie/"}, {"label": "Cuatrecasas", "url": "https://www.cuatrecasas.com/en/global/tax/art/european-commission-savings-investment-accounts"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}, {"tag": "Europa", "title": "Unternehmertum wird teurer", "stat": "2 bis 3×", "statLabel": "höhere Strompreise für europäische Unternehmen als in den USA, laut Draghi-Bericht für die Europäische Kommission", "items": ["Erdgas kostet europäische Unternehmen 4 bis 5 Mal mehr als in den USA.", "Seit 2026 zahlen Importeure eine CO2-Abgabe (CBAM) unter anderem auf Stahl, Aluminium, Zement und Dünger, mit viel zusätzlichem Verwaltungsaufwand.", "Ab 2028 gilt ein CO2-Preis auf Kraftstoff und Heizung (ETS2). Die belgische Verbraucherorganisation Test-Aankoop schätzt die Mehrkosten auf 250 bis 400 € pro Haushalt und Jahr."], "src": [{"label": "Europäische Kommission, Draghi-Bericht", "url": "https://belgium.representation.ec.europa.eu/actualites/mario-draghi-presente-son-rapport-sur-lavenir-de-la-competitivite-de-lue-2024-09-09_nl"}, {"label": "Jones Day, CBAM", "url": "https://www.jonesday.com/en/insights/2026/03/the-cbam-definitive-phase-between-regulatory-ambition-and-political-hesitation"}, {"label": "Test-Aankoop, ETS2", "url": "https://www.test-aankoop.be/woning-energie/gas-elektriciteit-mazout-pellets/dossier/koolstofheffing-ets2"}], "cardBg": "#FFFFFF", "fg": "#0B2545", "sub": "#4A5C70", "tagc": "#9A7A14", "line": "#E3E1DA"}],
         spNote: "Streuen heißt nicht, Steuern zu entgehen. Wer in Belgien oder den Niederlanden wohnt, bleibt dort mit seinem Welteinkommen steuerpflichtig und muss Auslandskonten melden. Auch Paraguay hat Risiken, etwa Wechselkurs, Entfernung und ein anderes Rechtssystem. Deshalb bauen wir mit Ihnen legal und transparent eine zweite Basis auf, mit zugelassenen lokalen Partnern. Diese Informationen sind keine Anlageberatung und geben den Stand vom Oktober 2026 wieder.",
         dedTitle: "Großzügig absetzbare Kosten",
         dedIntro: "Nicht nur die Steuersätze sind niedriger. In Paraguay können Sie auch deutlich mehr Kosten absetzen, sowohl in Ihrer Gesellschaft als auch bei der Einkommensteuer.",
@@ -884,31 +984,47 @@ class Component extends DCLogic {
         psStat: "± 560 €",
         psStatLabel: "pro Monat für einen Mitarbeiter zum Mindestlohn in Paraguay, gegenüber ± 3.200 € in Belgien",
         spLess: "Weniger anzeigen",
-        apEyebrow: 'Unser Ansatz', apTitle: 'Ein Ansprechpartner für den gesamten Weg.',
-        apText: 'Ein Unternehmen gründen, einen neuen Markt erschließen oder in ein wachsendes Land investieren: Sie müssen das nicht allein herausfinden. Wir öffnen unser Netzwerk in Paraguay und koordinieren jeden Schritt, bis Sie dort fest Fuß gefasst haben.',
+        sp1Items: ["Wohnung", "Einkommen", "Firma", "Ersparnisse", "Altersvorsorge"],
+        sp1Flag: "Ein Land · eine Währung · eine Regierung",
+        sp2Title: "Europa bewegt sich in eine Richtung.",
+        sp2Intro: "Streuen innerhalb Europas hilft nur zur Hälfte, denn die europäischen Länder gehen in dieselbe Richtung: höhere Steuern auf Vermögen, mehr Kontrolle über Ihr Geld und teureres Unternehmertum.",
+        sp2Uncertain: "Hinzu kommt die Unsicherheit. Regeln für Unternehmen und Steuern ändern sich ständig, unter dem Einfluss Europas und durch die Art, wie jedes Land diese Regeln selbst umsetzt. Wer heute plant, weiß nicht, welche Regeln in fünf Jahren gelten.",
+        sp2Close: "Wer wirklich streuen will, schaut auch über Europa hinaus.",
+        psShow: "Vergleich ansehen",
+        psHide: "Vergleich ausblenden",
+        qzEyebrow: "Selbsttest",
+        qzTitle: "Wie breit gestreut sind Sie?",
+        qzIntro: "Acht kurze Fragen. Wählen Sie jeweils, was am besten zu Ihnen passt, und sehen Sie sofort, wie abhängig Sie von einem Land sind.",
+        qzQs: [["Wo steht Ihre Wohnung?", ["In meinem Heimatland", "Auch anderswo in Europa", "Auch außerhalb Europas"]], ["Woher kommt Ihr Einkommen?", ["Aus meinem Heimatland", "Auch aus anderen europäischen Ländern", "Auch von außerhalb Europas"]], ["Wo hat Ihre Firma ihren Sitz?", ["In meinem Heimatland, oder ich habe keine", "Auch anderswo in Europa", "Auch außerhalb Europas"]], ["Wo liegen Ihre Ersparnisse?", ["Bei Banken in meinem Heimatland", "Auch bei Banken anderswo in Europa", "Auch bei einer Bank außerhalb Europas"]], ["In welcher Währung ist Ihr Vermögen?", ["Nur in Euro", "Auch in einer anderen europäischen Währung", "Auch in einer Währung außerhalb Europas"]], ["Wo liegen Ihre Geldanlagen?", ["Vor allem im Heimatland, oder ich habe keine", "Über Europa verteilt", "Auch außerhalb Europas"]], ["Wo bauen Sie Ihre Altersvorsorge auf?", ["Nur in meinem Heimatland", "Auch anderswo in Europa", "Auch außerhalb Europas"]], ["Haben Sie ein Aufenthaltsrecht außerhalb Europas?", ["Nein", "Ich prüfe es gerade", "Ja"]]],
+        qzCount: "von 8 Fragen beantwortet",
+        qzScoreLabel: "Ihr Ergebnis",
+        qzResults: [{"title": "Stark konzentriert", "text": "Fast alles hängt von einem Land ab. Ein Finanzscan zeigt, wo Sie mit dem Streuen beginnen können."}, {"title": "Teilweise gestreut", "text": "Sie haben schon Schritte gemacht, aber Ihr Vermögen bleibt größtenteils in Europa. Ein Finanzscan zeigt, was der nächste Schritt sein kann."}, {"title": "Gut gestreut", "text": "Sie sind schon weit. Ein Finanzscan hilft, alles aufeinander abzustimmen."}],
+        qzCta: "Ergebnis im kostenlosen Erstgespräch besprechen",
+        qzReset: "Neu beginnen",
+        qzNote: "Dieser Test gibt eine allgemeine Einschätzung und ist keine persönliche Beratung. Ihre Antworten werden nicht gespeichert, es sei denn, Sie senden danach das Kontaktformular.",
+        qzSummaryPre: "Selbsttest",
+        cmpEyebrow: "Ziele im Vergleich",
+        cmpTitle: "Außerhalb Europas: warum wir uns für Paraguay entscheiden.",
+        cmpIntro: "Außerhalb Europas gibt es mehrere Ziele. Wir haben die bekanntesten nach dem verglichen, was für Unternehmer zählt: wie Sie ein Aufenthaltsrecht erhalten, was es mindestens kostet und wie viel Steuern eine Firma zahlt.",
+        cmpCols: ["Ziel", "Aufenthalt durch Investition", "Mindestinvestition", "Körperschaftsteuer"],
+        cmpRows: [["Paraguay", "Investor Pass: sofort unbefristeter Aufenthalt", "± 179.000 € (200.000 US-Dollar)", "10 %"], ["Dubai (VAE)", "Golden Visa: 10 Jahre, verlängerbar", "± 490.000 € (2 Millionen Dirham)", "9 % auf Gewinne über ± 90.000 €, darunter 0 %"], ["Panama", "Qualifizierter Investor: sofort unbefristeter Aufenthalt", "± 270.000 € bei Neubau, ± 450.000 € bei Bestandsimmobilien", "25 %, nur auf Einkommen aus Panama"], ["Uruguay", "Steuerlicher Wohnsitz mit Steuervorteilen über Immobilien", "± 1,8 Millionen € (12,5 Millionen UI)", "25 %"]],
+        cmpClose: "Paraguay verbindet den niedrigsten Einstieg in einen unbefristeten Aufenthalt mit 10 % Körperschaftsteuer und noch bezahlbaren Immobilien. Deshalb ist es unsere Wahl. Welches Ziel zu Ihnen passt, hängt von Ihrer Situation ab: Das prüfen wir in Ihrem Finanzscan.",
+        cmpNote: "Umgerechnet zu 1 Euro = 1,116 US-Dollar. Bedingungen nach Stand Dezember 2026; sie können sich schnell ändern.",
+        apEyebrow: 'Unser Ansatz', apTitle: "Alles beginnt mit Ihrem Finanzscan.",
+        apText: "Um Sie gut zu begleiten, müssen wir Ihre Situation kennen. Deshalb erfassen wir zuerst Ihre persönliche und finanzielle Situation vollständig. So können wir alle Beteiligten gezielt steuern: Notar, Bank und Steuerberater in Ihrem Heimatland und Anwalt, Bank und Bauträger vor Ort.",
         pillars: [
-          { n: '01', title: 'Markterkundung', text: 'Eine Branchenanalyse für Ihr Unternehmen und Kontakte zu lokalen Firmen, Vertriebspartnern und der Handelskammer.' },
+          { n: "01", title: "Finanzscan", text: "Familie, Einkommen, Vermögen, Altersvorsorge und Pläne vollständig erfasst, mit konkreten Schlussfolgerungen und Ihrem persönlichen Fahrplan." },
           { n: '02', title: 'Aufenthalt und Verwaltung', text: 'Investor Pass oder Aufenthaltsgenehmigung, Cédula und Steuernummer, mit vollständigen Unterlagen vor Ihrer Abreise.' },
           { n: '03', title: 'Bankverbindung', text: 'Ein Konto bei einem soliden lokalen Partner und eine klare Planung Ihrer Zahlungen während der Bauphase.' },
           { n: '04', title: 'Immobilien und Verwaltung', text: 'Mit zugelassenen lokalen Partnern: Auswahl, rechtliche Prüfung, Baubegleitung, Vermietung und Verwaltung vor Ort.' }
         ],
         trEyebrow: 'Der Ablauf', trTitle: 'Vom ersten Gespräch bis zum festen Standbein in Paraguay.',
         stepWord: 'Schritt', home: 'Zu Hause',
-        steps: [
-          ['Kennenlernen und Erstgespräch', 'Ihre Ziele, Ihre Branche und eine Masterclass zu Paraguay.'],
-          ['Vorbereitung', 'Dokumente, Apostillen, Branchenanalyse und Ihr persönlicher Fahrplan.'],
-          ['Erkundungsreise', 'Partner, Projekte und Firmenbesuche, mit Begleitung vor Ort.'],
-          ['Niederlassung und Bank', 'Aufenthalt, Cédula, Steuernummer und Bankkonto.'],
-          ['Unternehmen gründen und investieren', 'Ihr Unternehmen gründen, eine Immobilie kaufen oder beides.']
-        ],
-        pkEyebrow: 'Pakete', pkTitle: 'Drei Pakete, in Ihrem Tempo.',
-        pkText: 'Sie entscheiden selbst, welche Schritte Sie gehen. Wir arbeiten mit Festpreisen, die wir Ihnen gern in einem persönlichen Gespräch erläutern. Unser Honorar hängt nie von der Höhe Ihrer Investition ab.',
+        steps: [["Kennenlernen und Erstgespräch", "Ihre Ziele, Ihre Situation und die Unterlagen, die wir von Ihnen brauchen."], ["Finanzscan", "Wir erfassen Ihre Situation vollständig und besprechen die Ergebnisse, mit Ihrem persönlichen Fahrplan."], ["Erkundungsreise", "Anwalt, Banken, Projekte, Notar und Verwalter, mit Begleitung vor Ort."], ["Aufenthalt und Bank", "Aufenthalt, Cédula, Steuernummer, Bankkonto und Zahlungsweg."], ["Investieren", "Auswahl und rechtliche Prüfung eines Projekts, Kauf, Baubegleitung und Vermietung."]],
+        pkEyebrow: 'Pakete', pkTitle: "Zwei Pakete, in Ihrem Tempo.",
+        pkText: "Sie entscheiden selbst, welche Schritte Sie gehen. Wir arbeiten mit Festpreisen, die wir Ihnen gern in einem persönlichen Gespräch erläutern.",
         exVat: 'zzgl. MwSt.', exVatTrip: 'zzgl. MwSt., ohne Reise',
-        pk: [
-          ['Basisprogramm', ['Erstgespräch und Masterclass', 'Branchenanalyse für Ihr Unternehmen', 'Dokumente und Apostillen', 'Persönlicher Fahrplan']],
-          ['Aufenthalt und Bank', ['Begleitung vor Ort', 'Firmenbesuche in Ihrer Branche', 'Aufenthalt, Cédula und Steuernummer', 'Bankkonto und Zahlungsplanung']],
-          ['Investor', ['Auswahl über zugelassene Partner', 'Rechtliche Prüfung', 'Baubegleitung', 'Übergabe und Übertragung an die Verwaltung']]
-        ],
+        pk: [["Basisprogramm – zu Hause", ["Kennenlern- und Erstgespräch", "Erfassung Ihrer Unterlagen", "Ihr Finanzscan", "Besprechung mit persönlichem Fahrplan"]], ["Aufenthalt, Bank und Investition – in Paraguay", ["Erkundungsreise mit Begleitung vor Ort", "Aufenthalt, Cédula und Steuernummer", "Bankkonto und Zahlungsweg", "Auswahl, rechtliche Prüfung und Baubegleitung", "Übergabe und Vermietung über einen lokalen Verwalter"]]],
         pkFoot: 'Die Reise wird separat über unser Partner-Reisebüro gebucht. Kosten Dritter (Behörden, Notar, Anwalt, Übersetzungen) sind nicht enthalten.',
         abEyebrow: 'Über uns', abTitle: 'Zwei Unternehmer, die den Weg selbst gegangen sind.',
         abText: 'Marion war schon regelmäßig in Paraguay und erkannte die Chancen; Andy sah darin ein Unternehmen. Zuerst sind wir den Weg selbst gegangen: Wir haben dort in Immobilien investiert und unsere eigene Gesellschaft gegründet. So haben wir den Prozess von innen kennengelernt, mit allen Schritten und Stolperfallen. Die Chancen waren zu groß, um sie für uns zu behalten. Deshalb haben wir Valtora Alliance gegründet, um Sie so zu begleiten, wie wir selbst gern begleitet worden wären: persönlich, bodenständig und mit Sachkenntnis.',
@@ -917,7 +1033,7 @@ class Component extends DCLogic {
         marionBio: 'Vor zwei Jahren suchte Marion einen Plan B für Europa und stieß dabei auf Paraguay. Was als Absicherung begann, wurde schnell zu mehr. Sie entdeckte ein Land voller Möglichkeiten, mit einer wachsenden Wirtschaft, unternehmerischen Menschen und Raum, etwas aufzubauen. Heute bezeichnet sie sich ohne Übertreibung als echte Paraguay-Liebhaberin. Nach mehr als zwanzig Jahren als Office- und Marketingmanagerin baute sie acht Jahre lang iAssist auf, ein Verwaltungsbüro für KMU, das sie kürzlich verkauft hat. Das Unternehmertum liegt ihr im Blut, und ihr größter Antrieb ist es, anderen Unternehmern in jeder Hinsicht voranzuhelfen. Sie kennt ihre Sorgen aus eigener Erfahrung und weiß, wie viel Ruhe ein guter Plan B gibt. Diese Ruhe möchte sie nun auch anderen bieten: eine zweite Basis außerhalb Europas, Schritt für Schritt und ohne Überraschungen. Mutter von zwei erwachsenen Kindern und daher gewohnt, vorauszuschauen und vorauszudenken.',
         notTitle: 'Was wir bewusst nicht tun',
         notItems: ['Keine Anlageberatung: dafür arbeiten wir mit zugelassenen Finanzpartnern.', 'Keine Immobilienvermittlung: Käufe laufen über zugelassene lokale Makler und Notare.', 'Keine Verwaltung Ihres Geldes: Zahlungen gehen direkt an den Empfänger.', 'Sie entscheiden immer selbst.'],
-        ctTitle: 'Sollen wir uns kennenlernen?', ctText: 'Ein erstes Gespräch von einer halben Stunde ist kostenlos und unverbindlich. Danach wissen Sie, ob Paraguay zu Ihnen passt.',
+        ctTitle: 'Sollen wir uns kennenlernen?', ctText: "Ein erstes Gespräch von einer halben Stunde ist kostenlos und unverbindlich. Danach wissen Sie, ob und wie eine Streuung außerhalb Europas zu Ihnen passt.",
         phoneAndy: '+32 499 11 75 98', phoneMarion: '+32 474 58 26 85', emailLine: 'E-Mail:',
         formLabel: 'Kontaktformular', fName: 'Name', fEmail: 'E-Mail', fCountry: 'Land', fQuestion: 'Wie können wir Ihnen helfen?', fSend: 'Senden',
         countries: ['Niederlande', 'Belgien', 'Deutschland', 'Anderes Land'],
@@ -948,8 +1064,9 @@ class Component extends DCLogic {
     // Na een klik: de keuzeknoppen bovenaan in beeld brengen als ze buiten het scherm vallen (vooral op gsm).
     const reveal = (id) => setTimeout(() => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
     const toggle = (name) => () => { this.setState({ panel: this.state.panel === name ? null : name }); reveal('waarom-keuze'); };
-    const whyAny = panel === 'stats' || panel === 'mer' || panel === 're' || panel === 'home';
-    const whyChips = [['stats', t.why1Title], ['mer', t.merTitle], ['re', t.reCardTitle], ['home', t.ipCardTitle]].map(([k, label]) => {
+    const staffOpen = panel === 'staff';
+    const whyAny = panel === 'stats' || panel === 'mer' || panel === 're' || panel === 'home' || staffOpen;
+    const whyChips = [['stats', t.why1Title], ['mer', t.merTitle], ['re', t.reCardTitle], ['home', t.ipCardTitle], ['staff', t.psTag]].map(([k, label]) => {
       const on = panel === k;
       return { label, attr: on ? 'true' : 'false', bg: on ? '#0B2545' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0B2545', line: on ? '#0B2545' : '#B8C4D2', pick: () => { this.setState({ panel: k }); reveal('waarom-keuze'); } };
     });
@@ -1004,7 +1121,7 @@ class Component extends DCLogic {
       border: i === 1 ? '2px solid #0B2545' : '1px solid #D3DDE8'
     }));
     const sp = this.state.spPanel;
-    const tileSrc = t.spCards.concat([{ tag: t.psTag, title: t.psTitle, stat: t.psStat, statLabel: t.psStatLabel, cardBg: '#FFFFFF', fg: '#0B2545', sub: '#4A5C70', tagc: '#9A7A14', line: '#E3E1DA' }]);
+    const tileSrc = t.spCards;
     const spTiles = tileSrc.map((c, i) => {
       const on = sp === i;
       const dark = c.cardBg === '#0B2545';
@@ -1022,10 +1139,35 @@ class Component extends DCLogic {
         chipLine: on ? '#0B2545' : '#B8C4D2'
       });
     });
-    const spDetailOpen = sp !== null && sp !== undefined && sp < t.spCards.length;
-    const psOpen = sp === t.spCards.length;
     const spAny = sp !== null && sp !== undefined;
     const spCur = spAny ? tileSrc[sp] : { tag: '', title: '', stat: '', statLabel: '', items: [], src: [] };
+    const qa = this.state.qz || {};
+    const quiz = t.qzQs.map(([q, opts], qi) => ({
+      n: qi + 1, q, id: 'zt-vraag-' + (qi + 1),
+      opts: opts.map((label, oi) => {
+        const on = qa[qi] === oi;
+        return {
+          label, attr: on ? 'true' : 'false',
+          bg: on ? '#0B2545' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0B2545', line: on ? '#0B2545' : '#B8C4D2',
+          pick: () => {
+            const next = Object.assign({}, this.state.qz || {}); next[qi] = oi;
+            const wasDone = Object.keys(this.state.qz || {}).length === t.qzQs.length;
+            this.setState({ qz: next });
+            if (!wasDone && Object.keys(next).length === t.qzQs.length) setTimeout(() => { const el = document.getElementById('zelftest-uitslag'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+          }
+        };
+      })
+    }));
+    const qzAnswered = Object.keys(qa).length;
+    const qzMax = t.qzQs.length * 2;
+    const qzDone = qzAnswered === t.qzQs.length;
+    const qzScore = Object.keys(qa).reduce((sum, k) => sum + qa[k], 0);
+    const qzResult = t.qzResults[qzScore <= 5 ? 0 : (qzScore <= 11 ? 1 : 2)];
+    const quizSummary = qzDone ? t.qzSummaryPre + ': ' + qzScore + '/' + qzMax + ' – ' + qzResult.title : '';
+    const cmpRows = t.cmpRows.map(([name, res, min, tax], i) => ({
+      name, res, min, tax,
+      bg: i === 0 ? '#0B2545' : '#FFFFFF', fg: i === 0 ? '#FFFFFF' : '#0B2545', line: i === 0 ? '#0B2545' : '#E3E1DA'
+    }));
     const names = { nl: 'Nederlands', en: 'English', de: 'Deutsch' };
     const langs = ['nl', 'en', 'de'].map((code) => ({
       code: code.toUpperCase(), name: names[code],
@@ -1035,7 +1177,7 @@ class Component extends DCLogic {
       pick: () => this.setState({ lang: code })
     }));
     return {
-      lang, t, langs, spTiles, spDetailOpen, psOpen, spCur, spSrcLabel: t.srcLabel, spAny, spNone: !spAny, spClose: () => this.setState({ spPanel: null }),
+      lang, t, langs, spTiles, spCur, spSrcLabel: t.srcLabel, spAny, spNone: !spAny, spClose: () => this.setState({ spPanel: null }),
       whyAny, whyNone: !whyAny, whyChips, whyClose: () => { this.setState({ panel: null }); setTimeout(() => { const el = document.getElementById('waarom-titel'); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); },
       statsOpen: open,
       statsOpenAttr: open ? 'true' : 'false',
@@ -1057,6 +1199,14 @@ class Component extends DCLogic {
       homeLabel: homeOpen ? t.ipHide : t.ipShow,
       homeCardBg: homeOpen ? '#EEF3F8' : '#FFFFFF',
       toggleHome: toggle('home'),
+      staffOpen,
+      staffOpenAttr: staffOpen ? 'true' : 'false',
+      staffLabel: staffOpen ? t.psHide : t.psShow,
+      staffCardBg: staffOpen ? '#EEF3F8' : '#FFFFFF',
+      staffCardText: t.psStat + ' ' + t.psStatLabel,
+      toggleStaff: toggle('staff'),
+      quiz, qzAnswered, qzMax, qzDone, qzScore, qzResult, quizSummary, qzReset: () => this.setState({ qz: {} }),
+      cmpRows,
       ipSteps, rePrices,
       growth, ages, fx, exports, steps, packages
     };

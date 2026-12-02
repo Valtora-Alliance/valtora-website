@@ -162,22 +162,22 @@ META = {
     "nl": {
         "path": "/", "locale": "nl_BE",
         "title": "Valtora Alliance – Ondernemen en investeren in Paraguay",
-        "desc": "Valtora Alliance begeleidt Belgische en Nederlandse ondernemers bij residentie, bank, vennootschap en investeringen in Paraguay. Eén aanspreekpunt, in uw eigen taal.",
-        "ogdesc": "Uw volgende stap ligt buiten Europa. Verkenning, residentie, bank en investeringen in Paraguay, met één aanspreekpunt.",
+        "desc": "Valtora Alliance helpt Belgische en Nederlandse ondernemers bewust te spreiden, ook buiten Europa: financiële scan, residentie, bank en investeringen in Paraguay.",
+        "ogdesc": "Uw volgende stap ligt buiten Europa. Alles in één land is ook een risico.",
         "noscript": "Deze website werkt het best met JavaScript. Contact:",
     },
     "en": {
         "path": "/en/", "locale": "en_GB",
         "title": "Valtora Alliance – Doing business and investing in Paraguay",
-        "desc": "Valtora Alliance guides entrepreneurs from Belgium and the Netherlands through residency, banking, company formation and investment in Paraguay.",
-        "ogdesc": "Your next step lies beyond Europe. Exploration, residency, banking and investment in Paraguay, with one point of contact.",
+        "desc": "Valtora Alliance helps entrepreneurs from Belgium and the Netherlands diversify deliberately, beyond Europe as well: financial scan, residency, banking and investment in Paraguay.",
+        "ogdesc": "Your next step lies beyond Europe. Having everything in one country is a risk too.",
         "noscript": "This website works best with JavaScript. Contact:",
     },
     "de": {
         "path": "/de/", "locale": "de_DE",
         "title": "Valtora Alliance – Unternehmen und Investieren in Paraguay",
-        "desc": "Valtora Alliance begleitet Unternehmer aus den Niederlanden und Belgien bei Aufenthalt, Bankkonto, Firmengründung und Investitionen in Paraguay.",
-        "ogdesc": "Ihr nächster Schritt liegt außerhalb Europas. Erkundung, Aufenthalt, Bank und Investitionen in Paraguay, mit einem Ansprechpartner.",
+        "desc": "Valtora Alliance hilft Unternehmern aus den Niederlanden und Belgien, bewusst zu streuen, auch außerhalb Europas: Finanzscan, Aufenthalt, Bank und Investitionen in Paraguay.",
+        "ogdesc": "Ihr nächster Schritt liegt außerhalb Europas. Alles in einem Land ist auch ein Risiko.",
         "noscript": "Diese Website funktioniert am besten mit JavaScript. Kontakt:",
     },
 }
@@ -230,9 +230,9 @@ hreflang = "\n".join(
 # Eén verborgen formulier (alleen op de NL-pagina) registreert het formulier bij Netlify,
 # met vaste Nederlandse veldnamen voor de meldingsmail, in welke taal de bezoeker ook invult.
 LABELS = {
-    "nl": ("Naam", "E-mail", "Land", "Waar kunnen we u mee helpen?", "Taal van de website", "Laat leeg"),
-    "en": ("Name", "Email", "Country", "How can we help you?", "Website language", "Leave empty"),
-    "de": ("Name", "E-Mail", "Land", "Wie können wir Ihnen helfen?", "Sprache der Website", "Leer lassen"),
+    "nl": ("Naam", "E-mail", "Land", "Waar kunnen we u mee helpen?", "Taal van de website", "Laat leeg", "Zelftest"),
+    "en": ("Name", "Email", "Country", "How can we help you?", "Website language", "Leave empty", "Self-test"),
+    "de": ("Name", "E-Mail", "Land", "Wie können wir Ihnen helfen?", "Sprache der Website", "Leer lassen", "Selbsttest"),
 }
 
 
@@ -243,7 +243,7 @@ def detect(lang):
     return (f'<form name="contact-{lang}" data-netlify="true" netlify-honeypot="bot-field" hidden>\n'
             f'<label>{l[0]} <input name="naam"></label>\n<label>{l[1]} <input name="email"></label>\n'
             f'<label>{l[2]} <input name="land"></label>\n<label>{l[3]} <textarea name="vraag"></textarea></label>\n'
-            f'<label>{l[4]} <input name="taal"></label>\n<label>{l[5]} <input name="bot-field"></label>\n</form>\n')
+            f'<label>{l[4]} <input name="taal"></label>\n<label>{l[6]} <input name="zelftest"></label>\n<label>{l[5]} <input name="bot-field"></label>\n</form>\n')
 
 
 for lang, m in META.items():
