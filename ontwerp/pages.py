@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from site_pages import PAGES, UPDATED_ISO  # noqa: E402
+from site_pages import PAGES, LANGS, UPDATED_ISO  # noqa: E402
 
 out = Path(sys.argv[1])
 SITE = "https://valtora-alliance.com"
@@ -215,5 +215,5 @@ def urlset(group, lastmod="2026-10-16"):
 xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
        + "\n".join(urlset(HOME, UPDATED_ISO) + urlset(PRIV_ALT)
-                   + [f"  <url>\n    <loc>{SITE}{p['slug']}</loc>\n    <lastmod>{UPDATED_ISO}</lastmod>\n  </url>" for p in PAGES]) + "\n</urlset>\n")
+                   + [row for p in PAGES for row in urlset({l: p[l]["slug"] for l in LANGS}, UPDATED_ISO)]) + "\n</urlset>\n")
 write("sitemap.xml", xml)
