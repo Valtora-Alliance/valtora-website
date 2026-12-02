@@ -62,42 +62,45 @@ tpl = tpl.replace(_h1, 'font-size: 60px; line-height: 1.08"><span style="display
                   'letter-spacing: 0.18em; text-transform: uppercase; color: #E4C25C; font-weight: 600">'
                   '{{ t.heroKicker }}</span>{{ t.heroTitle }}</h1>')
 
-# SEO: links naar de Nederlandstalige inhoudspagina's (alleen op de NL-versie)
+# SEO: links naar de inhoudspagina's, in de taal van de pagina
+sys.path.insert(0, str(Path(__file__).parent))
+from site_pages import PAGES, LANGS, footer_label  # noqa: E402
+SEO = {l: {"list": [{"slug": p[l]["slug"], "label": footer_label(p, l)} for p in PAGES],
+           **{p["id"]: {"slug": p[l]["slug"], "more": p[l]["more"]} for p in PAGES}} for l in LANGS}
+SEO_NAV = {"nl": "Meer lezen", "en": "Read more", "de": "Weiterlesen"}
+for l in LANGS:
+    SEO[l]["nav"] = SEO_NAV[l]
 _ret = "return {\n      lang, t, langs,"
 assert logic.count(_ret) == 1, "return van renderVals niet gevonden"
-logic = logic.replace(_ret, "return {\n      isNl: lang === 'nl', lang, t, langs,")
+logic = logic.replace(_ret, "return {\n      seo: " + json.dumps(SEO, ensure_ascii=False) + "[lang], lang, t, langs,")
 
 
-def _more(links):
-    a = "".join(f'<a href="{h}" style="display: inline-block; margin: 0 12px 12px 0; padding: 10px 16px; border: 1px solid #B8C4D2; '
-                f'border-radius: 4px; background: #FFFFFF; color: #0B2545; text-decoration: none; font-weight: 600">{l} &rarr;</a>'
-                for h, l in links)
-    return f'<sc-if value="{{{{ isNl }}}}" hint-placeholder-val="true"><div style="margin: 40px 0 0">{a}</div></sc-if>\n'
+def _more(ids):
+    a = "".join(f'<a href="{{{{ seo.{i}.slug }}}}" style="display: inline-block; margin: 0 12px 12px 0; padding: 10px 16px; border: 1px solid #B8C4D2; '
+                f'border-radius: 4px; background: #FFFFFF; color: #0B2545; text-decoration: none; font-weight: 600">{{{{ seo.{i}.more }}}} &rarr;</a>'
+                for i in ids)
+    return f'<div style="margin: 40px 0 0">{a}</div>\n'
 
 
-def _before_section_end(marker, links):
+def _before_section_end(marker, ids):
     global tpl
     i = tpl.index(marker)
     j = tpl.rindex("</section>", 0, i)
     k = tpl.rindex("</div>", 0, j) if tpl[j - 7:j].strip() == "</div>" else j
-    tpl = tpl[:k] + _more(links) + tpl[k:]
+    tpl = tpl[:k] + _more(ids) + tpl[k:]
 
 
-_before_section_end('<section id="zelftest"', [("/vermogen-spreiden-buiten-europa/", "Lees alles over vermogen spreiden buiten Europa")])
-_before_section_end('<section aria-labelledby="waarom-titel"', [("/investeren-in-groeieconomieen/", "Bekijk de volledige vergelijking van groeieconomieën")])
-_before_section_end('<section id="aanpak"', [("/investeren-in-paraguay/", "Investeren in Paraguay: alle cijfers"),
-                                            ("/residentie-paraguay/", "Residentie via de Investor Pass")])
-_before_section_end('<section id="traject"', [("/financiele-scan/", "Meer over de financiële scan")])
-_before_section_end('<section id="contact"', [("/over-ons/", "Meer over ons"), ("/veelgestelde-vragen/", "Veelgestelde vragen")])
+_before_section_end('<section id="zelftest"', ["spreiden"])
+_before_section_end('<section aria-labelledby="waarom-titel"', ["groei"])
+_before_section_end('<section id="aanpak"', ["paraguay", "residentie"])
+_before_section_end('<section id="traject"', ["scan"])
+_before_section_end('<section id="contact"', ["over", "faq"])
 
-sys.path.insert(0, str(Path(__file__).parent))
-from site_pages import PAGES  # noqa: E402
 _foot = '<p style="margin: 0">© 2026 Valtora Alliance'
 assert tpl.count(_foot) == 1
-tpl = tpl.replace(_foot, '<sc-if value="{{ isNl }}" hint-placeholder-val="true"><nav aria-label="Meer lezen" style="flex: 1 1 100%; '
-                  'display: flex; flex-wrap: wrap; gap: 8px 24px">' + "".join(
-                      f'<a href="{p["slug"]}" style="color: #D3DDE8">{"Veelgestelde vragen" if p["menu"] == "FAQ" else p["menu"]}</a>'
-                      for p in PAGES) + '</nav></sc-if>\n' + _foot)
+tpl = tpl.replace(_foot, '<nav aria-label="{{ seo.nav }}" style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px 24px">'
+                  '<sc-for list="{{ seo.list }}" as="sp" hint-placeholder-count="7"><a href="{{ sp.slug }}" style="color: #D3DDE8">{{ sp.label }}</a></sc-for>'
+                  '</nav>\n' + _foot)
 
 # Lettertypes van de eigen server in plaats van Google (privacy)
 helmet = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\s*', "", helmet)
