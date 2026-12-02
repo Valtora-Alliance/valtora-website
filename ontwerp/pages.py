@@ -6,6 +6,9 @@ Gebruik: python3 ontwerp/pages.py .
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from site_pages import PAGES, UPDATED_ISO  # noqa: E402
+
 out = Path(sys.argv[1])
 SITE = "https://valtora-alliance.com"
 UPDATED = {"nl": "16 oktober 2026", "en": "16 October 2026", "de": "16. Oktober 2026"}
@@ -43,7 +46,7 @@ def page(lang, title, body, robots=None, canonical=None, alternates=None):
 </head>
 <body>
 <main>
-<a href="{ {'nl': '/', 'en': '/en/', 'de': '/de/'}[lang] }"><img class="logo" src="/img/logo.png" alt="Valtora Alliance"></a>
+<a href="{ {'nl': '/', 'en': '/en/', 'de': '/de/'}[lang] }"><img class="logo" src="/img/logo.webp" alt="Valtora Alliance" width="149" height="52"></a>
 {body}
 </main>
 </body>
@@ -200,16 +203,17 @@ write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 HOME = {"nl": "/", "en": "/en/", "de": "/de/"}
 
 
-def urlset(group):
+def urlset(group, lastmod="2026-10-16"):
     rows = []
     for href in group.values():
         alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{h}"/>' for l, h in group.items())
         alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{group["nl"]}"/>'
-        rows.append(f"  <url>\n    <loc>{SITE}{href}</loc>\n    <lastmod>2026-10-16</lastmod>{alts}\n  </url>")
+        rows.append(f"  <url>\n    <loc>{SITE}{href}</loc>\n    <lastmod>{lastmod}</lastmod>{alts}\n  </url>")
     return rows
 
 
 xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-       + "\n".join(urlset(HOME) + urlset(PRIV_ALT)) + "\n</urlset>\n")
+       + "\n".join(urlset(HOME, UPDATED_ISO) + urlset(PRIV_ALT)
+                   + [f"  <url>\n    <loc>{SITE}{p['slug']}</loc>\n    <lastmod>{UPDATED_ISO}</lastmod>\n  </url>" for p in PAGES]) + "\n</urlset>\n")
 write("sitemap.xml", xml)

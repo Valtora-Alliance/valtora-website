@@ -20,19 +20,84 @@ SITE = "https://valtora-alliance.com"
 
 # Afbeeldingen uit de ontwerpomgeving vervangen door lokale bestanden
 BLOBS = {
-    "c7b00c059ce74998870b404607067b8e": "/img/logo.png",
-    "c5487935c9b179be327a7d9d63a6f5e6": "/img/hero.jpg",
-    "b032db994bfff244aad689652c38ed21": "/img/andy.png",
-    "a5f2dc03d7c3fd033239a8ffaa925a52": "/img/marion.jpg",
+    "c7b00c059ce74998870b404607067b8e": "/img/logo.webp",
+    "c5487935c9b179be327a7d9d63a6f5e6": "/img/hero.webp",
+    "b032db994bfff244aad689652c38ed21": "/img/andy.webp",
+    "a5f2dc03d7c3fd033239a8ffaa925a52": "/img/marion.webp",
 }
 for blob, path in BLOBS.items():
     src = src.replace("/_blob/" + blob, path)
 assert "/_blob/" not in src, "onbekende afbeelding in ontwerp"
 
+# Snelheid: afmetingen, voorrang voor de hero-foto, de rest pas laden als nodig
+for _a, _b in (
+    ('<img src="/img/logo.webp" alt="Valtora Alliance" style="',
+     '<img src="/img/logo.webp" alt="Valtora Alliance" width="149" height="52" style="'),
+    ('<img src="/img/hero.webp" alt=',
+     '<img src="/img/hero.webp" srcset="/img/hero-700.webp 700w, /img/hero.webp 1100w" '
+     'sizes="(max-width: 760px) 100vw, 560px" width="1100" height="1511" fetchpriority="high" decoding="async" alt='),
+    ('<img src="/img/andy.webp" alt="Andy Schuurmans" style="',
+     '<img src="/img/andy.webp" alt="Andy Schuurmans" width="112" height="112" loading="lazy" style="'),
+    ('<img src="/img/marion.webp" alt="Marion Sterckx" style="',
+     '<img src="/img/marion.webp" alt="Marion Sterckx" width="112" height="112" loading="lazy" style="'),
+):
+    assert src.count(_a) == 1, _a
+    src = src.replace(_a, _b)
+
 body = src[src.index("<x-dc>") + len("<x-dc>"): src.index("</x-dc>")]
 helmet = re.search(r"<helmet>([\s\S]*?)</helmet>", body).group(1)
 tpl = re.sub(r"<helmet>[\s\S]*?</helmet>", "", body).strip()
 logic = re.search(r'<script type="text/x-dc"[^>]*>([\s\S]*?)</script>', src).group(1)
+
+# SEO: kernwoord boven de kernzin, binnen de H1 (oogt als het label erboven)
+for _title, _kick in (("heroTitle: 'Uw volgende stap ligt buiten Europa.',", "Vermogensspreiding buiten Europa"),
+                      ("heroTitle: 'Your next step lies beyond Europe.',", "Diversifying wealth beyond Europe"),
+                      ("heroTitle: 'Ihr nächster Schritt liegt außerhalb Europas.',", "Vermögensstreuung außerhalb Europas")):
+    assert logic.count(_title) == 1, _title
+    logic = logic.replace(_title, _title + " heroKicker: '" + _kick + "',")
+_h1 = 'font-size: 60px; line-height: 1.08">{{ t.heroTitle }}</h1>'
+assert tpl.count(_h1) == 1, "H1 niet gevonden"
+tpl = tpl.replace(_h1, 'font-size: 60px; line-height: 1.08"><span style="display: block; margin: 0 0 16px; '
+                  'font-family: \'Source Sans 3\', \'Segoe UI\', sans-serif; font-size: 14px; line-height: 1.4; '
+                  'letter-spacing: 0.18em; text-transform: uppercase; color: #E4C25C; font-weight: 600">'
+                  '{{ t.heroKicker }}</span>{{ t.heroTitle }}</h1>')
+
+# SEO: links naar de Nederlandstalige inhoudspagina's (alleen op de NL-versie)
+_ret = "return {\n      lang, t, langs,"
+assert logic.count(_ret) == 1, "return van renderVals niet gevonden"
+logic = logic.replace(_ret, "return {\n      isNl: lang === 'nl', lang, t, langs,")
+
+
+def _more(links):
+    a = "".join(f'<a href="{h}" style="display: inline-block; margin: 0 12px 12px 0; padding: 10px 16px; border: 1px solid #B8C4D2; '
+                f'border-radius: 4px; background: #FFFFFF; color: #0B2545; text-decoration: none; font-weight: 600">{l} &rarr;</a>'
+                for h, l in links)
+    return f'<sc-if value="{{{{ isNl }}}}" hint-placeholder-val="true"><div style="margin: 40px 0 0">{a}</div></sc-if>\n'
+
+
+def _before_section_end(marker, links):
+    global tpl
+    i = tpl.index(marker)
+    j = tpl.rindex("</section>", 0, i)
+    k = tpl.rindex("</div>", 0, j) if tpl[j - 7:j].strip() == "</div>" else j
+    tpl = tpl[:k] + _more(links) + tpl[k:]
+
+
+_before_section_end('<section id="zelftest"', [("/vermogen-spreiden-buiten-europa/", "Lees alles over vermogen spreiden buiten Europa")])
+_before_section_end('<section aria-labelledby="waarom-titel"', [("/investeren-in-groeieconomieen/", "Bekijk de volledige vergelijking van groeieconomieën")])
+_before_section_end('<section id="aanpak"', [("/investeren-in-paraguay/", "Investeren in Paraguay: alle cijfers"),
+                                            ("/residentie-paraguay/", "Residentie via de Investor Pass")])
+_before_section_end('<section id="traject"', [("/financiele-scan/", "Meer over de financiële scan")])
+_before_section_end('<section id="contact"', [("/over-ons/", "Meer over ons"), ("/veelgestelde-vragen/", "Veelgestelde vragen")])
+
+sys.path.insert(0, str(Path(__file__).parent))
+from site_pages import PAGES  # noqa: E402
+_foot = '<p style="margin: 0">© 2026 Valtora Alliance'
+assert tpl.count(_foot) == 1
+tpl = tpl.replace(_foot, '<sc-if value="{{ isNl }}" hint-placeholder-val="true"><nav aria-label="Meer lezen" style="flex: 1 1 100%; '
+                  'display: flex; flex-wrap: wrap; gap: 8px 24px">' + "".join(
+                      f'<a href="{p["slug"]}" style="color: #D3DDE8">{"Veelgestelde vragen" if p["menu"] == "FAQ" else p["menu"]}</a>'
+                      for p in PAGES) + '</nav></sc-if>\n' + _foot)
 
 # Lettertypes van de eigen server in plaats van Google (privacy)
 helmet = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\s*', "", helmet)
@@ -73,7 +138,7 @@ assert "</script" not in tpl.lower()
 
 RUNTIME = r"""
 (function () {
-  var TPL = document.getElementById('dc-template').textContent;
+  var TPL = window.__dcTPL || document.getElementById('dc-template').textContent;
   var root = document.getElementById('app');
   var fns = [];
   function get(path, ctx) {
@@ -152,7 +217,10 @@ RUNTIME = r"""
   window.__dcStart = function (Component, lang) {
     comp = new Component({});
     comp.state.lang = lang;
-    draw();
+    if (root.getAttribute && root.getAttribute('data-prerendered') === lang) {
+      // De pagina staat al klaar (vooraf opgebouwd): alleen de knoppen koppelen, niets opnieuw tekenen.
+      fns = []; render(TPL, comp.renderVals());
+    } else { draw(); }
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   };
 })();
@@ -161,23 +229,23 @@ RUNTIME = r"""
 META = {
     "nl": {
         "path": "/", "locale": "nl_BE",
-        "title": "Valtora Alliance – Ondernemen en investeren in Paraguay",
-        "desc": "Valtora Alliance helpt Belgische en Nederlandse ondernemers bewust te spreiden, ook buiten Europa: financiële scan, residentie, bank en investeringen in Paraguay.",
-        "ogdesc": "Uw volgende stap ligt buiten Europa. Alles in één land is ook een risico.",
+        "title": "Vermogen spreiden buiten Europa | Valtora Alliance",
+        "desc": "Spreid uw vermogen bewust buiten Europa. Wij brengen uw volledige financiële situatie in kaart en begeleiden u naar residentie, bank en investeren in Paraguay.",
+        "ogdesc": "Spreid uw vermogen bewust buiten Europa. Wij brengen uw volledige financiële situatie in kaart en begeleiden u naar residentie, bank en investeren in Paraguay.",
         "noscript": "Deze website werkt het best met JavaScript. Contact:",
     },
     "en": {
         "path": "/en/", "locale": "en_GB",
-        "title": "Valtora Alliance – Doing business and investing in Paraguay",
-        "desc": "Valtora Alliance helps entrepreneurs from Belgium and the Netherlands diversify deliberately, beyond Europe as well: financial scan, residency, banking and investment in Paraguay.",
-        "ogdesc": "Your next step lies beyond Europe. Having everything in one country is a risk too.",
+        "title": "Diversifying your wealth beyond Europe | Valtora Alliance",
+        "desc": "Diversify your wealth deliberately beyond Europe. We map your full financial situation and guide you to residency, banking and investing in Paraguay.",
+        "ogdesc": "Diversify your wealth deliberately beyond Europe. We map your full financial situation and guide you to residency, banking and investing in Paraguay.",
         "noscript": "This website works best with JavaScript. Contact:",
     },
     "de": {
         "path": "/de/", "locale": "de_DE",
-        "title": "Valtora Alliance – Unternehmen und Investieren in Paraguay",
-        "desc": "Valtora Alliance hilft Unternehmern aus den Niederlanden und Belgien, bewusst zu streuen, auch außerhalb Europas: Finanzscan, Aufenthalt, Bank und Investitionen in Paraguay.",
-        "ogdesc": "Ihr nächster Schritt liegt außerhalb Europas. Alles in einem Land ist auch ein Risiko.",
+        "title": "Vermögen außerhalb Europas streuen | Valtora Alliance",
+        "desc": "Streuen Sie Ihr Vermögen bewusst außerhalb Europas. Wir erfassen Ihre gesamte finanzielle Lage und begleiten Sie zu Aufenthalt, Bank und Investitionen in Paraguay.",
+        "ogdesc": "Streuen Sie Ihr Vermögen bewusst außerhalb Europas. Wir erfassen Ihre gesamte finanzielle Lage und begleiten Sie zu Aufenthalt, Bank und Investitionen in Paraguay.",
         "noscript": "Diese Website funktioniert am besten mit JavaScript. Kontakt:",
     },
 }
@@ -190,6 +258,8 @@ ORG = {
     "legalName": "a&a-mmvp BV",
     "url": SITE + "/",
     "logo": SITE + "/img/logo.png",
+    "description": "Begeleiding voor ondernemers uit België en Nederland die hun vermogen willen spreiden buiten Europa: financiële scan, residentie, bank en investeren in Paraguay.",
+    "knowsAbout": ["vermogensspreiding", "diversificatie buiten Europa", "investeren in groeieconomieën", "investeren in Paraguay", "residentie in Paraguay"],
     "image": SITE + "/img/og.jpg",
     "email": "info@valtora-alliance.com",
     "telephone": "+32 499 11 75 98",
@@ -222,6 +292,11 @@ def prerender(lang):
     assert len(out) > 20000, "prerender te kort"
     return out
 
+
+WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
+           "name": "Valtora Alliance", "inLanguage": ["nl", "en", "de"], "publisher": {"@id": SITE + "/#organisatie"}}
+# Sjabloon als JS-tekst (niet als HTML), zodat het niet als tweede kopie van de pagina gelezen wordt
+tpl_js = json.dumps(tpl, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 hreflang = "\n".join(
     f'<link rel="alternate" hreflang="{l}" href="{SITE}{m["path"]}">' for l, m in META.items()
@@ -267,14 +342,14 @@ for lang, m in META.items():
 <meta property="og:image" content="{SITE}/img/og.jpg">
 <meta property="og:url" content="{SITE}{m["path"]}">
 <script type="application/ld+json">{json.dumps(ORG, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(WEBSITE, ensure_ascii=False)}</script>
+<link rel="preload" as="image" href="/img/hero.webp" imagesrcset="/img/hero-700.webp 700w, /img/hero.webp 1100w" imagesizes="(max-width: 760px) 100vw, 560px" fetchpriority="high">
 {helmet.strip()}
 </head>
 <body>
-<div id="app">{prerender(lang)}</div>
+<div id="app" data-prerendered="{lang}">{prerender(lang)}</div>
 <noscript><p style="padding:24px;font-family:sans-serif">{m["noscript"]} <a href="mailto:info@valtora-alliance.com">info@valtora-alliance.com</a></p></noscript>
-{detect(lang)}<script type="text/x-template" id="dc-template">
-{tpl}
-</script>
+{detect(lang)}<script>window.__dcTPL={tpl_js};</script>
 <script>{RUNTIME}</script>
 <script>
 {logic.strip()}
