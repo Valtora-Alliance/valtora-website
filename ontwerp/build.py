@@ -70,6 +70,23 @@ SEO = {l: {"list": [{"slug": p[l]["slug"], "label": footer_label(p, l)} for p in
 SEO_NAV = {"nl": "Meer lezen", "en": "Read more", "de": "Weiterlesen"}
 for l in LANGS:
     SEO[l]["nav"] = SEO_NAV[l]
+    SEO[l]["menu"] = [{"slug": p[l]["slug"], "label": p[l]["menu"]} for p in PAGES if p["id"] != "residentie"]
+    SEO[l]["topics"] = {"nl": "Onderwerpen", "en": "Topics", "de": "Themen"}[l]
+
+# Menu bovenaan: naar de aparte pagina's in plaats van naar stukken van de homepage
+_old_nav = "".join(f'<a href="#{a}" class="vt-link" style="text-decoration: none">{{{{ t.{k} }}}}</a>\n' for a, k in (
+    ("spreiden", "navSpread"), ("aanpak", "navApproach"), ("traject", "navJourney"), ("pakketten", "navPackages"), ("over", "navAbout")))
+assert tpl.count(_old_nav) == 1, "menu niet gevonden"
+tpl = tpl.replace(_old_nav, '<sc-for list="{{ seo.menu }}" as="m" hint-placeholder-count="6">'
+                  '<a href="{{ m.slug }}" class="vt-link" style="text-decoration: none">{{ m.label }}</a></sc-for>\n')
+tpl = tpl.replace('gap: 24px; font-size: 16px">', 'gap: 20px; font-size: 15.5px">', 1)
+_hdr_end = "</nav>\n</header>"
+assert tpl.count(_hdr_end) == 1, "einde kop niet gevonden"
+tpl = tpl.replace(_hdr_end, '</nav>\n<nav class="vt-mnav" aria-label="{{ seo.topics }}"><sc-for list="{{ seo.menu }}" as="m" hint-placeholder-count="6">'
+                  '<a href="{{ m.slug }}">{{ m.label }}</a></sc-for></nav>\n</header>')
+_css = "a{color:#0B2545}a:hover{color:#123A67}"
+assert helmet.count(_css) == 1
+helmet = helmet.replace(_css, _css + "\n.vt-mnav{display:none}@media (max-width: 760px){.vt-mnav{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;font-size:14.5px;white-space:nowrap}.vt-mnav a{text-decoration:none;border:1px solid #D3DDE8;border-radius:20px;padding:5px 12px}}")
 _ret = "return {\n      lang, t, langs,"
 assert logic.count(_ret) == 1, "return van renderVals niet gevonden"
 logic = logic.replace(_ret, "return {\n      seo: " + json.dumps(SEO, ensure_ascii=False) + "[lang], lang, t, langs,")
