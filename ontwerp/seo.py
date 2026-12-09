@@ -7,6 +7,9 @@ Cijfers en de meeste teksten komen rechtstreeks uit het ontwerp, zodat de pagina
 gelijk lopen met de homepage. De aanvullende teksten staan in seo_texts.py,
 adressen en titels in site_pages.py, de opmaak in seo.css.
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).parent))
+from ebook_widget import WIDGET  # noqa: E402
 import json
 import re
 import subprocess
@@ -164,6 +167,7 @@ def page(L, pid, eyebrow, h1, lead_html, sections, extra_ld=()):
 {footer_links}
 </ul></nav>
 </div></footer>
+{WIDGET if L.lang == "nl" else ""}
 </body>
 </html>
 """
