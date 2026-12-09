@@ -48,6 +48,11 @@ a{color:#0B2545}a:hover{color:#123A67}
 <a href="#contact" style="text-decoration: none; background: #C9A227; color: #0B2545; padding: 16px 26px; border-radius: 4px; font-weight: 600">{{ t.heroCta1 }}</a>
 <a href="#zelftest" style="text-decoration: none; color: #FFFFFF; padding: 16px 26px; border-radius: 4px; border: 1px solid #5B7290; font-weight: 600">{{ t.heroCta2 }}</a>
 </div>
+<sc-if value="{{ t.ebShow }}" hint-placeholder-val="true">
+<a href="/e-book/" style="margin: 28px 0 0; display: inline-flex; align-items: center; color: #FFFFFF; text-decoration: none; font-weight: 600">
+<span style="border-bottom: 2px solid #C9A227; padding-bottom: 2px">{{ t.ebHero }} &rarr;</span>
+</a>
+</sc-if>
 </div>
 <img src="/_blob/c5487935c9b179be327a7d9d63a6f5e6" alt="{{ t.heroImgAlt }}" style="flex: 1 1 380px; min-width: 0; width: 100%; height: 480px; border-radius: 6px; object-fit: cover; object-position: 55% 35%">
 </div>
@@ -591,6 +596,16 @@ a{color:#0B2545}a:hover{color:#123A67}
 <p style="margin: 0 0 6px; color: #D3DDE8"><span style="font-weight: 600; color: #FFFFFF">Andy Schuurmans</span> · <a href="tel:+32499117598" style="color: #E4C25C">{{ t.phoneAndy }}</a></p>
 <p style="margin: 0 0 6px; color: #D3DDE8"><span style="font-weight: 600; color: #FFFFFF">Marion Sterckx</span> · <a href="tel:+32474582685" style="color: #E4C25C">{{ t.phoneMarion }}</a></p>
 <p style="margin: 0; color: #D3DDE8">{{ t.emailLine }} <a href="mailto:info@valtora-alliance.com" style="color: #FFFFFF; font-weight: 600">info@valtora-alliance.com</a></p>
+<sc-if value="{{ t.ebShow }}" hint-placeholder-val="true">
+<a href="/e-book/" style="margin: 36px 0 0; display: flex; gap: 20px; align-items: center; background: #12325A; border: 1px solid #2C4A70; border-top: 3px solid #C9A227; border-radius: 6px; padding: 20px; color: #FFFFFF; text-decoration: none">
+<img src="/img/ebook-cover.webp" alt="" width="72" height="102" style="width: 72px; height: auto; flex: none; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35)">
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #E4C25C">{{ t.ebKicker }}</span>
+<span style="font-family: 'EB Garamond', Georgia, serif; font-size: 24px; line-height: 1.2">{{ t.ebTitle }}</span>
+<span style="font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: #E4C25C">{{ t.ebLink }} &rarr;</span>
+</span>
+</a>
+</sc-if>
 </div>
 <form aria-label="{{ t.formLabel }}" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; color: #0B2545; border-radius: 6px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
 <label for="naam" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ t.fName }}<input id="naam" name="naam" type="text" style="font: inherit; font-weight: 400; padding: 12px; border: 1px solid #B8C4D2; border-radius: 4px"></label>
@@ -776,7 +791,7 @@ class Component extends DCLogic {
         notTitle: 'Wat wij bewust niet doen',
         notItems: ['Geen beleggingsadvies: daarvoor werken we met erkende financiële partners.', 'Geen vastgoedmakelaardij: aankopen lopen via erkende lokale makelaars en notarissen.', 'Geen beheer van uw geld: betalingen gaan rechtstreeks naar de begunstigde.', 'U beslist altijd zelf.'],
         ctTitle: 'Zullen we kennismaken?', ctText: "Een eerste gesprek van een half uur is gratis en vrijblijvend. Daarna weet u of en hoe spreiding buiten Europa bij u past.",
-        phoneAndy: '+32 499 11 75 98', phoneMarion: '+32 474 58 26 85', emailLine: 'E-mail:',
+        phoneAndy: '+32 499 11 75 98', phoneMarion: '+32 474 58 26 85', emailLine: 'E-mail:', ebShow: true, ebHero: 'Download ons gratis e-book', ebKicker: 'Gratis e-book', ebTitle: 'Tien redenen om te spreiden buiten Europa', ebLink: 'Download het e-book',
         formLabel: 'Contactformulier', fName: 'Naam', fEmail: 'E-mail', fCountry: 'Land', fQuestion: 'Waar kunnen we u mee helpen?', fSend: 'Verstuur',
         countries: ['Nederland', 'België', 'Duitsland', 'Ander land'],
         legal: 'Overeenkomsten worden gesloten met a&a-mmvp BV, Trekschurenstraat 92, 3500 Hasselt, ondernemingsnummer 0840.525.883. Valtora Alliance geeft geen beleggingsadvies en treedt niet op als vastgoedmakelaar. Investeren in het buitenland houdt risico’s in.',
@@ -937,7 +952,7 @@ class Component extends DCLogic {
         notTitle: 'What we deliberately do not do',
         notItems: ['No investment advice: for that we work with licensed financial partners.', 'No real estate brokerage: purchases go through licensed local agents and notaries.', 'No management of your money: payments go directly to the beneficiary.', 'You always decide for yourself.'],
         ctTitle: 'Shall we get acquainted?', ctText: "A first conversation of half an hour is free and without obligation. Afterwards you will know whether and how diversifying beyond Europe suits you.",
-        phoneAndy: '+32 499 11 75 98', phoneMarion: '+32 474 58 26 85', emailLine: 'Email:',
+        phoneAndy: '+32 499 11 75 98', phoneMarion: '+32 474 58 26 85', emailLine: 'Email:', ebShow: false, ebHero: '', ebKicker: '', ebTitle: '', ebLink: '',
         formLabel: 'Contact form', fName: 'Name', fEmail: 'Email', fCountry: 'Country', fQuestion: 'How can we help you?', fSend: 'Send',
         countries: ['Netherlands', 'Belgium', 'Germany', 'Other country'],
         legal: 'Agreements are concluded with a&a-mmvp BV, Trekschurenstraat 92, 3500 Hasselt, Belgium, company number 0840.525.883. Valtora Alliance does not provide investment advice and does not act as a real estate agent. Investing abroad involves risks.',
@@ -1098,7 +1113,7 @@ class Component extends DCLogic {
         notTitle: 'Was wir bewusst nicht tun',
         notItems: ['Keine Anlageberatung: dafür arbeiten wir mit zugelassenen Finanzpartnern.', 'Keine Immobilienvermittlung: Käufe laufen über zugelassene lokale Makler und Notare.', 'Keine Verwaltung Ihres Geldes: Zahlungen gehen direkt an den Empfänger.', 'Sie entscheiden immer selbst.'],
         ctTitle: 'Sollen wir uns kennenlernen?', ctText: "Ein erstes Gespräch von einer halben Stunde ist kostenlos und unverbindlich. Danach wissen Sie, ob und wie eine Streuung außerhalb Europas zu Ihnen passt.",
-        phoneAndy: '+32 499 11 75 98', phoneMarion: '+32 474 58 26 85', emailLine: 'E-Mail:',
+        phoneAndy: '+32 499 11 75 98', phoneMarion: '+32 474 58 26 85', emailLine: 'E-Mail:', ebShow: false, ebHero: '', ebKicker: '', ebTitle: '', ebLink: '',
         formLabel: 'Kontaktformular', fName: 'Name', fEmail: 'E-Mail', fCountry: 'Land', fQuestion: 'Wie können wir Ihnen helfen?', fSend: 'Senden',
         countries: ['Niederlande', 'Belgien', 'Deutschland', 'Anderes Land'],
         legal: 'Verträge werden mit der a&a-mmvp BV, Trekschurenstraat 92, 3500 Hasselt, Belgien, Unternehmensnummer 0840.525.883, geschlossen. Valtora Alliance erbringt keine Anlageberatung und tritt nicht als Immobilienmakler auf. Investitionen im Ausland sind mit Risiken verbunden.',
