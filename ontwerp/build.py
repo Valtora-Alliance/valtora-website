@@ -7,6 +7,9 @@ Resultaat: index.html (NL), en/index.html, de/index.html. Elke taal heeft een
 eigen adres, eigen titel en beschrijving, hreflang-verwijzingen en vooraf
 opgebouwde HTML (zodat zoekmachines de tekst zien zonder JavaScript).
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).parent))
+from ebook_widget import WIDGET  # noqa: E402
 import json
 import re
 import subprocess
@@ -375,6 +378,7 @@ for lang, m in META.items():
 {logic.strip()}
 window.__dcStart(Component, {json.dumps(lang)});
 </script>
+{WIDGET if lang == "nl" else ""}
 </body>
 </html>
 """

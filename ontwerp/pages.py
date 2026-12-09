@@ -11,7 +11,7 @@ from site_pages import PAGES, LANGS, UPDATED_ISO  # noqa: E402
 
 out = Path(sys.argv[1])
 SITE = "https://valtora-alliance.com"
-UPDATED = {"nl": "16 oktober 2026", "en": "16 October 2026", "de": "16. Oktober 2026"}
+UPDATED = {"nl": "9 december 2026", "en": "16 October 2026", "de": "16. Oktober 2026"}
 
 CSS = """body{margin:0;background:#F7F6F2;color:#0B2545;font-family:'Source Sans 3','Segoe UI',sans-serif;font-size:17px;line-height:1.6}
 main{max-width:720px;margin:0 auto;padding:56px 24px 72px}
@@ -74,12 +74,14 @@ PRIV = {
 <h2>Welke gegevens verwerken wij?</h2>
 <ul>
 <li>Wat u invult in het contactformulier: uw naam, e-mailadres, land en uw vraag. Ook de taal van de pagina waarop u het formulier invult, wordt meegestuurd.</li>
+<li>Wat u invult op de pagina van ons e-book: uw naam, uw e-mailadres en of u wilt dat we contact met u opnemen.</li>
 <li>Wat u ons zelf toestuurt per e-mail of telefoon.</li>
 <li>Technische gegevens die elke webserver ontvangt, zoals uw IP-adres en het tijdstip van uw bezoek. Onze hostingpartner gebruikt die alleen om de website veilig en werkend te houden.</li>
 </ul>
 <h2>Waarvoor gebruiken wij uw gegevens?</h2>
 <ul>
 <li>Om uw vraag te beantwoorden en, als u dat wilt, een kennismakingsgesprek te plannen. Dat doen we omdat u ons daarom vraagt, met het oog op een mogelijke overeenkomst (artikel 6.1.b AVG).</li>
+<li>Om u het e-book te bezorgen dat u aanvraagt (artikel 6.1.b AVG). Neemt u daarna alleen contact met ons op als u dat aanvinkt: dan doen we dat op basis van uw toestemming (artikel 6.1.a AVG), die u altijd kunt intrekken via info@valtora-alliance.com.</li>
 <li>Om een overeenkomst met u uit te voeren, als u klant wordt (artikel 6.1.b AVG).</li>
 <li>Om te voldoen aan wettelijke verplichtingen, zoals onze boekhouding (artikel 6.1.c AVG).</li>
 <li>Om onze website veilig te houden en misbruik van het formulier te voorkomen (gerechtvaardigd belang, artikel 6.1.f AVG).</li>
@@ -215,5 +217,6 @@ def urlset(group, lastmod="2026-10-16"):
 xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
        + "\n".join(urlset(HOME, UPDATED_ISO) + urlset(PRIV_ALT)
-                   + [row for p in PAGES for row in urlset({l: p[l]["slug"] for l in LANGS}, UPDATED_ISO)]) + "\n</urlset>\n")
+                   + [row for p in PAGES for row in urlset({l: p[l]["slug"] for l in LANGS}, UPDATED_ISO)]
+                   + [f"  <url>\n    <loc>{SITE}/e-book/</loc>\n    <lastmod>2026-12-09</lastmod>\n  </url>"]) + "\n</urlset>\n")
 write("sitemap.xml", xml)

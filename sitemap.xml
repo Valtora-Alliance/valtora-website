@@ -216,5 +216,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://valtora-alliance.com/de/haeufige-fragen/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://valtora-alliance.com/veelgestelde-vragen/"/>
   </url>
-<url><loc>https://valtora-alliance.com/e-book/</loc><lastmod>2026-12-09</lastmod></url>
+  <url>
+    <loc>https://valtora-alliance.com/e-book/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
 </urlset>
