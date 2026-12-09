@@ -157,7 +157,7 @@ def page(L, pid, eyebrow, h1, lead_html, sections, extra_ld=()):
 <div class="band"><div class="wrap">
 <h2>{E(t["ctTitle"])}</h2>
 <p>{E(t["ctText"])}</p>
-<div class="btns"><a class="gold" href="{home}#contact">{E(t["heroCta1"])}</a><a class="line" href="{home}#zelftest">{E(ui["quiz"])}: {E(t["qzTitle"])}</a></div>
+<div class="btns"><a class="gold" href="{home}#contact">{E(t["heroCta1"])}</a><a class="line" href="{home}#zelftest">{E(ui["quiz"])}: {E(t["qzTitle"])}</a>{'<a class="line" href="/e-book/">Gratis e-book: tien redenen om te spreiden</a>' if L.lang == "nl" else ""}</div>
 <p style="margin-top:24px;font-size:15px">Andy Schuurmans: <a style="color:#fff" href="tel:+32499117598">{E(t["phoneAndy"])}</a> · Marion Sterckx: <a style="color:#fff" href="tel:+32474582685">{E(t["phoneMarion"])}</a> · <a style="color:#fff" href="mailto:info@valtora-alliance.com">info@valtora-alliance.com</a></p>
 </div></div>
 <footer><div class="wrap">
